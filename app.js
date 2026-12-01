@@ -9,6 +9,7 @@ const CFG = window.MAQAD_CONFIG || {};
 const DAYN = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const DUR_PRESETS = [25,30,40,45,60,90,120,0];
 const $ = id => document.getElementById(id);
+const EN = s => String(s ?? "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // اسم الكوفي من الرابط: maqad.sa/faisal  (ويقبل الشكل القديم ?c=faisal)
@@ -53,10 +54,11 @@ const typeOf = id => S.types.find(t => t.id === id) || { id, name: id, cap: 0, d
 /* ---------------- تحويل البيانات ---------------- */
 function toSettings(c) {
   return { name: c.name, area: c.area || "", open: c.open_time.slice(0, 5), close: c.close_time.slice(0, 5), slot: c.slot_minutes,
-    grace: c.grace_minutes, maxGroup: c.max_group, mapUrl: c.map_url || "", closed: c.closed_dates || [],
+    grace: c.grace_minutes, noshow: c.noshow_limit ?? 4, maxGroup: c.max_group, mapUrl: c.map_url || "", closed: c.closed_dates || [],
     types: (c.types || []).map(t => ({ dur: 45, desc: "", ...t })),
     logo: c.logo_url || "", accent: c.accent_color || "", bg: c.bg_color || "",
     closedHours: Array.isArray(c.closed_hours) ? c.closed_hours : [],
+    rewards: Array.isArray(c.rewards) ? c.rewards : [],   // ترتيبها هنا = ترتيبها في قاعدة البيانات (الاستبدال برقمها)
     about: c.about || "", policies: (c.policies || "").split("\n").map(x => x.trim()).filter(Boolean) };
 }
 function toBooking(r) {
@@ -89,12 +91,18 @@ function lifeOf(b) {
   return ["p-booked", "محجوز"];
 }
 const ERRORS = {
+  RATE_LIMIT: "محاولات كثيرة من هذا الجهاز. انتظر شوي وجرّب بعدين.",
+  BAD_AMOUNT: "اكتب مبلغ صحيح (من ١ إلى ١٠٠٠٠ ريال).",
+  NOT_ENOUGH: "النقاط ما تكفي لهذي المكافأة.",
+  BAD_REWARD: "المكافأة تغيرت. حدّث الصفحة وجرّب.",
+  NOT_OWNER: "سجّل دخول بحساب صاحب المكان.",
   CLOSED_HOURS: "المكان مقفل في هذا الوقت. اختر وقت ثاني.",   // قبل CLOSED لأن اسمه يحتويه
   FULL: "امتلأ هذا الوقت قبل لحظات. اختر وقت ثاني.", CLOSED: "الحجز مقفل في هذا اليوم.", PAST: "هذا الوقت فات أو قريب جداً. اختر وقت بعده.",
   BAD_PHONE: "رقم الجوال لازم يبدأ بـ 05 ويكون ١٠ أرقام.", BAD_NAME: "اكتب اسمك (حرفين على الأقل).", BAD_PEOPLE: "عدد الأشخاص أكبر من المسموح. تواصل مع المكان.",
   BAD_TIME: "هذا الوقت مو من أوقات الحجز.", BAD_DATE: "الحجز متاح لسبعة أيام قدام فقط.", BAD_TYPE: "نوع الجلسة غير متاح.",
   TOO_MANY: "عندك ٣ حجوزات قادمة. ألغِ واحد قبل ما تحجز جديد.", NOT_FOUND: "المكان غير موجود. تأكد من الرابط.",
-  DUPLICATE: "عندك حجز بنفس الوقت من قبل. افتح تبويب \"حجزي\" تشوفه."
+  DUPLICATE: "عندك حجز بنفس الوقت من قبل. افتح تبويب \"حجزي\" تشوفه.",
+  NOSHOW_BLOCKED: "الحجز من الرابط مقفل لهذا الرقم بسبب تكرار عدم الحضور. تقدر تزورنا مباشرة أو تتواصل مع المكان."
 };
 function friendly(err) { const m = (err && err.message) || ""; for (const k in ERRORS) if (m.includes(k)) return ERRORS[k]; return "صار خطأ في الاتصال. جرّب مرة ثانية."; }
 
@@ -150,8 +158,10 @@ $("slots").onclick = e => { const b = e.target.closest("[data-s]"); if (b && !b.
 $("minus").onclick = () => { form.ppl = Math.max(1, form.ppl - 1); $("ppl").value = AR(form.ppl); renderSlots(); };
 $("plus").onclick = () => { form.ppl = Math.min(20, form.ppl + 1); $("ppl").value = AR(form.ppl); renderSlots(); };
 
-async function loadBusy() {
-  const t0 = tonight();
+let busyAt = 0;
+async function loadBusy(force) {
+  if (!force && Date.now() - busyAt < 15000) { if (view === "book") renderSlots(); return; }   // كاش ١٥ ثانية: ما نسأل السيرفر كل ضغطة
+  busyAt = Date.now(); const t0 = tonight();
   const { data, error } = await sb.rpc("get_availability", { p_slug: SLUG, p_from: t0, p_to: addDays(t0, 7) });
   if (!error) { busy = data.map(r => ({ type: r.type_id, s: Date.parse(r.start_at), e: Date.parse(r.end_at) })); if (view === "book") renderSlots(); }
 }
@@ -166,13 +176,14 @@ $("bookBtn").onclick = async () => {
   const btn = $("bookBtn"); btn.disabled = true; btn.textContent = "جاري التثبيت…";
   const { data, error } = await sb.rpc("create_booking", { p_slug: SLUG, p_night: form.date, p_time: form.time, p_type: form.type, p_people: form.ppl, p_name: name, p_phone: phone });
   btn.disabled = false; btn.textContent = "ثبّت الحجز";
-  if (error) { $("bookErr").hidden = false; $("bookErr").textContent = friendly(error); loadBusy(); return; }
-  remember(data.token); form.time = null; loadBusy(); openBooking(data.token);
+  if (error) { $("bookErr").hidden = false; $("bookErr").textContent = friendly(error); loadBusy(true); return; }
+  remember(data.token); form.time = null; loadBusy(true); openBooking(data.token);
 };
 
 /* ================= العميل: صفحة الحجز ================= */
 let pollOne = null;
-async function fetchOne() {
+async function fetchOne(fromTimer) {
+  if (fromTimer === true && document.hidden) return;   // الصفحة بالخلفية: لا نسأل السيرفر
   const { data } = await sb.rpc("get_booking", { p_token: openToken });
   oneDoc = data ? toBooking(data) : null; if (oneDoc) remember(oneDoc.token); renderOne();
 }
@@ -180,7 +191,7 @@ function openBooking(token) {
   openToken = token; oneDoc = null; confirming = false;
   history.replaceState(null, "", "/" + SLUG + "#b-" + token);
   show("booking"); renderOne(); fetchOne();
-  clearInterval(pollOne); pollOne = setInterval(fetchOne, 20000);   // يتحدث كل ٢٠ ثانية (لو الموظف سجّل وصولك أو مدد لك)
+  clearInterval(pollOne); pollOne = setInterval(() => fetchOne(true), 20000);   // يتحدث كل ٢٠ ثانية (لو الموظف سجّل وصولك أو مدد لك)
 }
 function renderOne() {
   const el = $("v-booking");
@@ -252,7 +263,7 @@ $("v-booking").onclick = async e => {
   if (t.closest("[data-cancel-yes]")) {
     const { data, error } = await sb.rpc("cancel_booking", { p_token: openToken });
     if (error || !data) { const x = $("oneErr"); x.hidden = false; x.textContent = error ? friendly(error) : "ما قدرنا نلغي. يمكن انتهت المهلة."; return; }
-    confirming = false; loadBusy(); return fetchOne();
+    confirming = false; loadBusy(true); return fetchOne();
   }
   if (t.closest("[data-ics]")) {
     const b = oneDoc, z = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
@@ -265,17 +276,31 @@ $("v-booking").onclick = async e => {
 
 /* ================= العميل: حجزي ================= */
 $("lookupForm").onsubmit = async e => {
-  e.preventDefault(); const q = $("lookup").value.trim(), out = $("lookupRes");
-  if (!q) return;
+  e.preventDefault(); const q = $("lookup").value.trim(), out = $("lookupRes"), btn = $("lookupForm").querySelector("button");
+  if (!q || btn.disabled) return;
+  btn.disabled = true; setTimeout(() => btn.disabled = false, 2500);   // منع الضغط المتكرر
   out.innerHTML = `<p class="empty">جاري البحث…</p>`;
-  const { data, error } = await sb.rpc("find_bookings", { p_slug: SLUG, p_query: q });
+  const isPhone = /^(\+?966|0)?5\d{8}$/.test(EN(q).replace(/[\s-]/g, ""));
+  const [{ data, error }, pts] = await Promise.all([
+    sb.rpc("find_bookings", { p_slug: SLUG, p_query: EN(q) }),
+    isPhone && S.rewards.length ? sb.rpc("my_points", { p_slug: SLUG, p_phone: q }) : Promise.resolve(null)]);
   if (error) { out.innerHTML = `<p class="err">${friendly(error)}</p>`; return; }
+  const card = pts && !pts.error ? pointsCard(pts.data || 0) : "";
   const list = (data || []).map(toBooking).sort((a, b) => a.s - b.s), t0 = tonight();
-  if (!list.length) { out.innerHTML = `<p class="empty">ما لقينا حجز. تأكد إنه نفس الرقم اللي حجزت فيه، أو اكتب رقم الحجز مثل S4821.</p>`; return; }
+  if (!list.length) { out.innerHTML = card + `<p class="empty">ما لقينا حجز. تأكد إنه نفس الرقم اللي حجزت فيه، أو اكتب رقم الحجز مثل S4821.</p>`; return; }
   const up = list.filter(b => b.date >= t0), old = list.filter(b => b.date < t0).reverse().slice(0, 5);
   const row = b => { const [c, l] = lifeOf(b); return `<button class="res" data-tok="${b.token}"><span><b>${label12(b.time)}</b> · ${dateLong(b.date)}<br><span class="sub">${esc(typeOf(b.type).name)} · ${AR(b.ppl)} · ${esc(b.code)}</span></span><span class="pill ${c}">${l}</span></button>`; };
-  out.innerHTML = (up.length ? `<h3>القادمة</h3>${up.map(row).join("")}` : `<p class="empty">ما عندك حجوزات قادمة.</p>`) + (old.length ? `<h3>السابقة</h3>${old.map(row).join("")}` : "");
+  out.innerHTML = card + (up.length ? `<h3>القادمة</h3>${up.map(row).join("")}` : `<p class="empty">ما عندك حجوزات قادمة.</p>`) + (old.length ? `<h3>السابقة</h3>${old.map(row).join("")}` : "");
 };
+// بطاقة النقاط للعميل: الرصيد، المكافآت اللي وصلها، وكم باقي على اللي بعدها
+function pointsCard(bal) {
+  const got = S.rewards.filter(r => bal >= r.points), next = S.rewards.filter(r => r.points > bal).sort((a, b) => a.points - b.points)[0];
+  const prev = got.reduce((m, r) => Math.max(m, r.points), 0);
+  return `<div class="pts"><div class="row nowrap"><span class="row nowrap"><img class="walaa" src="/logos/walaa.png" alt="ولاء"><b>نقاطك</b></span><span class="count">${AR(bal)}</span></div>
+    ${got.length ? `<p class="note">🎁 تقدر تستبدل: <b>${got.map(r => esc(r.name)).join("، ")}</b>. قلها للكاشير.</p>` : ""}
+    ${next ? `<div class="bar"><i style="width:${Math.min(100, Math.round(bal / next.points * 100))}%"></i></div><p class="note">باقي ${AR(next.points - bal)} نقطة على <b>${esc(next.name)}</b></p>` : ""}
+    <p class="note">كل ١ ريال = نقطة · ${S.rewards.map(r => `${AR(r.points)} = ${esc(r.name)}`).join(" · ")}</p></div>`;
+}
 $("lookupRes").onclick = e => { const b = e.target.closest("[data-tok]"); if (b) openBooking(b.dataset.tok); };
 
 async function renderUpcoming() {
@@ -302,14 +327,35 @@ $("logout").onclick = async () => { await sb.auth.signOut(); go("book"); };
 
 async function loadOwner() {
   const { data, error } = await sb.from("bookings").select("*").eq("cafe_id", cafe.id).gte("night", addDays(tonight(), -1));
-  if (!error) { ownerRows = data.map(toBooking); if (view === "owner") renderOwner(); }
+  if (!error) { ownerRows = data.map(toBooking); if (view === "owner") renderOwner(); loadMisses(); }
 }
-let rt = null;
+/* الغياب: كم مرة "ما حضر" لكل رقم في القائمة. نطلبها مرة وحدة لكل مجموعة أرقام (كاش)، ونعيدها بس لو تغيرت */
+let misses = {}, missKey = "", missTimer = 0;
+async function loadMisses(force) {
+  const phones = [...new Set(ownerRows.map(b => b.phone).filter(p => /^05\d{8}$/.test(p || "")))].sort(), key = phones.join(",");
+  if (!phones.length || (!force && key === missKey)) return;
+  const { data, error } = await sb.rpc("owner_noshow", { p_phones: phones });
+  if (error) return;
+  missKey = key; misses = {}; (data || []).forEach(r => misses[r.phone] = { n: r.misses, blocked: r.blocked });
+  if (view === "owner") renderOwner();
+}
+const missesSoon = () => { clearTimeout(missTimer); missTimer = setTimeout(() => loadMisses(true), 1500); };
+let rt = null, rtLive = false;
+// التحديث اللحظي (WebSocket): نحدّث الكاش من بيانات التغيير نفسها بدل ما نعيد تحميل كل الحجوزات
+function applyChange(p) {
+  if (p.eventType === "DELETE" || !p.new || !p.new.token) return loadOwner();
+  const r = toBooking(p.new), i = ownerRows.findIndex(x => x.token === r.token);
+  if (r.date < addDays(tonight(), -1)) { if (i >= 0) ownerRows.splice(i, 1); }
+  else if (i >= 0) ownerRows[i] = r; else ownerRows.push(r);
+  if (r.status === "noshow" || (r.phone && !(missKey.split(",").includes(r.phone)))) missesSoon();
+  if (view === "owner") renderOwner();
+}
 function startRealtime() {
   if (rt) return;
   rt = sb.channel("bookings-" + cafe.id)
-    .on("postgres_changes", { event: "*", schema: "public", table: "bookings", filter: `cafe_id=eq.${cafe.id}` }, () => loadOwner())
-    .subscribe();
+    .on("postgres_changes", { event: "*", schema: "public", table: "bookings", filter: `cafe_id=eq.${cafe.id}` }, applyChange)
+    .subscribe(st => { const was = rtLive; rtLive = st === "SUBSCRIBED"; if (rtLive && !was) loadOwner(); });   // بعد أي انقطاع: مزامنة كاملة مرة وحدة
+  setInterval(() => { if (view === "owner" && !document.hidden) loadOwner(); }, 5 * 60000);   // مزامنة احتياطية كل ٥ دقائق
 }
 function renderOwner() {
   const t0 = tonight(); if (!oDate || oDate < t0) oDate = t0; let h = "";
@@ -326,9 +372,14 @@ function renderOwner() {
       : b.status === "arrived" ? `<button data-ext="15" data-tok="${b.token}">+١٥ دقيقة</button><button data-ext="30" data-tok="${b.token}">+٣٠ دقيقة</button><button data-st="done" data-tok="${b.token}">طلع</button>`
       : `<button data-st="booked" data-tok="${b.token}">رجّعه محجوز</button>`;
     const tel = b.phone && /^05\d{8}$/.test(b.phone) ? `<a class="call" href="tel:+966${b.phone.slice(1)}">📞 اتصال</a>` : "";
+    const m = b.phone && misses[b.phone], soon = b.status === "booked" && b.s > now && b.s - now <= 3 * 3600000;
+    const miss = m ? `<b class="miss">${m.blocked ? `محظور من الحجز · غاب ${AR(m.n)} مرات` : `غاب قبل ${AR(m.n)} ${m.n === 1 ? "مرة" : "مرات"}`}</b>` : "";
+    const forgive = m && m.blocked ? `<button data-forgive="${esc(b.phone)}">ارفع الحظر</button>` : "";
+    const remind = soon && /^05\d{8}$/.test(b.phone || "") ? `<a class="call" target="_blank" rel="noopener" href="https://wa.me/966${b.phone.slice(1)}?text=${encodeURIComponent(`تذكير من ${S.name} ☕\nحجزك ${dayLabel(b.date)} الساعة ${label12(b.time)} · ${typeOf(b.type).name} · ${b.ppl} أشخاص\nنمسك طاولتك ${S.grace} دقيقة من وقت الحجز.\nرقم الحجز: ${b.code}`)}">💬 تذكير</a>` : "";
+    const ptsBtn = S.rewards.length && b.phone && (b.status === "arrived" || b.status === "done") ? `<button data-pts="${esc(b.phone)}">⭐ نقاط</button>` : "";
     return `<div class="bk"><span class="t">${label12(b.time)}</span>
       <div class="who">${esc(b.name)} · ${AR(b.ppl)}<small>${timeLeft}${esc(typeOf(b.type).name)} · ${durTxt(b.dur)}${b.extra > 0 ? "+" + AR(b.extra) : ""} · ${esc(b.code)}${b.phone ? ` · <span class="ltr">${esc(b.phone)}</span>` : ""}${b.source === "manual" ? " · يدوي" : ""}</small></div>
-      <span class="pill ${c}">${l}</span><div class="acts">${tel}${acts}</div></div>`; }).join("")
+      ${miss}<span class="pill ${c}">${l}</span><div class="acts">${tel}${remind}${acts}${forgive}${ptsBtn}</div></div>`; }).join("")
     : `<p class="empty">ما فيه حجوزات في هذا اليوم. انسخ رابط الحجز من تحت وحطه في البايو.</p>`;
   const total = S.types.reduce((s, x) => s + x.cap, 0) || 1;
   const rows = slotList().map(tm => { const st = startMs(oDate, tm); return { tm, n: act.filter(b => b.s <= st && st < b.e).length }; }).filter(r => r.n > 0);   // كم طاولة مشغولة في كل وقت
@@ -339,10 +390,13 @@ function renderOwner() {
 }
 $("oDays").onclick = e => { const b = e.target.closest("[data-od]"); if (b) { oDate = b.dataset.od; renderOwner(); } };
 $("oList").onclick = async e => {
-  const x = e.target.closest("[data-ext]"), b = e.target.closest("[data-st]");
+  const x = e.target.closest("[data-ext]"), b = e.target.closest("[data-st]"), pb = e.target.closest("[data-pts]"), fg = e.target.closest("[data-forgive]");
+  if (fg) { fg.disabled = true; const { error } = await sb.rpc("forgive_noshow", { p_phone: fg.dataset.forgive }); if (error) { fg.disabled = false; fg.textContent = friendly(error); return; } return loadMisses(true); }
+  if (pb) { $("ptsPanel").open = true; $("pPhone").value = pb.dataset.pts; $("pAmount").value = ""; $("pRes").innerHTML = ""; $("pErr").hidden = true;
+    $("ptsPanel").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("pAmount").focus(), 300); return; }
   if (x) { x.disabled = true; const { data, error } = await sb.rpc("extend_booking", { p_token: x.dataset.tok, p_minutes: Number(x.dataset.ext) });
-    if (!error && data > 0) alert(`انتبه: التمديد يتعارض مع ${data} حجز بعده في نفس النوع.`); return loadOwner(); }
-  if (b) { b.disabled = true; await sb.rpc("set_status", { p_token: b.dataset.tok, p_status: b.dataset.st }); return loadOwner(); }
+    if (!error && data > 0) alert(`انتبه: التمديد يتعارض مع ${data} حجز بعده في نفس النوع.`); return rtLive ? null : loadOwner(); }
+  if (b) { b.disabled = true; await sb.rpc("set_status", { p_token: b.dataset.tok, p_status: b.dataset.st }); return rtLive ? null : loadOwner(); }
 };
 $("closeDay").onclick = async () => {
   const next = S.closed.includes(oDate) ? S.closed.filter(k => k !== oDate) : [...S.closed.filter(k => k >= tonight()), oDate];
@@ -354,14 +408,46 @@ $("mAdd").onclick = async () => {
     p_people: Math.max(1, parseInt($("mPpl").value, 10) || 1), p_name: $("mName").value.trim(), p_phone: $("mPhone").value.trim() });
   err.hidden = false;
   if (error) { err.textContent = friendly(error); return; }
-  err.style.color = "var(--accent)"; err.textContent = `تمت الإضافة · ${data.code}`; $("mName").value = ""; $("mPhone").value = ""; loadOwner();
+  err.style.color = "var(--accent)"; err.textContent = `تمت الإضافة · ${data.code}`; $("mName").value = ""; $("mPhone").value = ""; if (!rtLive) loadOwner();
 };
+
+/* نقاط الولاء (صاحب المكان) */
+function ptsMsg(t, ok) { const e = $("pErr"); e.hidden = false; e.style.color = ok ? "var(--accent)" : ""; e.textContent = t; }
+async function showPoints(phone) {
+  const { data, error } = await sb.rpc("owner_points", { p_phone: phone });
+  if (error) { ptsMsg(friendly(error)); $("pRes").innerHTML = ""; return; }
+  const bal = data.balance, hist = data.history || [];
+  $("pRes").innerHTML = `<div class="pts"><div class="row nowrap"><b>رصيد <span class="ltr">${esc(data.phone)}</span></b><span class="count">${AR(bal)}</span></div>
+    ${S.rewards.length ? S.rewards.map((r, i) => `<div class="row nowrap"><span>${esc(r.name)} · ${AR(r.points)} نقطة</span><button class="ghost small" data-ri="${i}" data-ph="${esc(data.phone)}" ${bal >= r.points ? "" : "disabled"}>استبدل</button></div>`).join("")
+      : `<p class="note">حدد المكافآت من «إعدادات المكان» عشان تقدر تستبدلها.</p>`}
+    ${hist.length ? `<p class="note">${hist.map(h => `${h.delta > 0 ? "+" : "−"}${AR(Math.abs(h.delta))} ${esc(h.note)}`).join(" · ")}</p>` : ""}</div>`;
+}
+$("pAdd").onclick = async () => {
+  const ph = $("pPhone").value.trim(), amt = Number(EN($("pAmount").value)); $("pErr").hidden = true;
+  $("pAdd").disabled = true; const { data, error } = await sb.rpc("add_points", { p_phone: ph, p_amount: amt }); $("pAdd").disabled = false;
+  if (error) { ptsMsg(friendly(error)); return; }
+  ptsMsg(`تمت إضافة ${AR(data.added)} نقطة ✓`, true); $("pAmount").value = ""; showPoints(ph);
+};
+$("pCheck").onclick = () => { $("pErr").hidden = true; showPoints($("pPhone").value.trim()); };
+$("pRes").onclick = async e => {
+  const b = e.target.closest("[data-ri]"); if (!b) return;
+  if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "اضغط مرة ثانية للتأكيد"; return; }   // تأكيد بدون نافذة منبثقة
+  b.disabled = true; const { data, error } = await sb.rpc("redeem_reward", { p_phone: b.dataset.ph, p_index: Number(b.dataset.ri) });
+  if (error) { ptsMsg(friendly(error)); b.disabled = false; return; }
+  ptsMsg(`تم استبدال «${data.reward}» ✓ الرصيد الحين ${AR(data.balance)}`, true); showPoints(b.dataset.ph);
+};
+// "١٠٠ = قهوة مجانية" → {points:100, name:"قهوة مجانية"}
+function parseRewards(txt) {
+  return EN(txt).split("\n").map(l => l.match(/^\s*(\d{1,6})\s*[=:\-–]\s*(.+?)\s*$/)).filter(Boolean)
+    .map(m => ({ points: parseInt(m[1], 10), name: m[2].slice(0, 60) })).filter(r => r.points > 0).sort((a, b) => a.points - b.points).slice(0, 10);
+}
 
 /* إعدادات */
 function fillSettings() {
   $("sName").value = S.name; $("sArea").value = S.area; $("sOpen").value = S.open; $("sClose").value = S.close;
-  $("sGrace").value = S.grace; $("sMax").value = S.maxGroup; $("sMap").value = S.mapUrl;
+  $("sGrace").value = S.grace; $("sNoshow").value = S.noshow; $("sMax").value = S.maxGroup; $("sMap").value = S.mapUrl;
   $("sAbout").value = S.about; $("sPolicies").value = S.policies.join("\n");
+  $("sRewards").value = S.rewards.map(r => `${AR(r.points)} = ${r.name}`).join("\n");
   draftTypes = S.types.map(t => ({ ...t })); renderTypeSet();
 }
 function renderTypeSet() {
@@ -375,8 +461,8 @@ $("typeSet").onclick = e => { const c = e.target.closest("[data-dm]"); if (c) { 
 $("sSave").onclick = async () => {
   const num = (id, lo, hi) => Math.min(hi, Math.max(lo, parseInt($(id).value, 10) || lo)), err = $("sErr"); err.hidden = true;
   const patch = { name: $("sName").value.trim() || S.name, area: $("sArea").value.trim(), open_time: $("sOpen").value || S.open, close_time: $("sClose").value || S.close,
-    grace_minutes: num("sGrace", 5, 60), max_group: num("sMax", 1, 50), map_url: /^https:\/\//.test($("sMap").value.trim()) ? $("sMap").value.trim() : "", types: draftTypes,
-    about: $("sAbout").value.trim().slice(0, 600), policies: $("sPolicies").value.trim().slice(0, 3000) };
+    grace_minutes: num("sGrace", 5, 60), noshow_limit: num("sNoshow", 0, 20), max_group: num("sMax", 1, 50), map_url: /^https:\/\//.test($("sMap").value.trim()) ? $("sMap").value.trim() : "", types: draftTypes,
+    about: $("sAbout").value.trim().slice(0, 600), policies: $("sPolicies").value.trim().slice(0, 3000), rewards: parseRewards($("sRewards").value) };
   $("sSave").textContent = "جاري الحفظ…";
   const { error } = await sb.from("cafes").update(patch).eq("id", cafe.id);
   $("sSave").textContent = "احفظ الإعدادات";
@@ -406,6 +492,8 @@ function renderAbout() {
   $("policyCard").hidden = !S.policies.length;
   $("policyList").innerHTML = S.policies.map(p => `<li>${esc(p)}</li>`).join("");
   $("mapRow").hidden = !S.mapUrl; if (S.mapUrl) $("mapRow").href = S.mapUrl; $("mapArea").textContent = S.area;
+  $("mineNote").textContent = S.rewards.length ? "اكتب رقم جوالك وتشوف حجوزاتك ونقاطك ⭐ أو اكتب رقم الحجز (مثل S4821). ما يحتاج كلمة مرور."
+    : "اكتب رقم جوالك أو رقم الحجز (مثل S4821). ما يحتاج كلمة مرور.";
 }
 $("v-about").onclick = e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); };
 $("agreeRow").onclick = e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); };
@@ -470,8 +558,13 @@ async function reloadCafe() {
     if (x.startsWith("b-")) { if (x.slice(2) !== openToken) openBooking(x.slice(2)); }
     else if (x === "owner" || x === "mine" || x === "about") { if (view !== x && !(x === "owner" && view === "login")) go(x); }
   });
+  document.addEventListener("visibilitychange", () => {   // رجع للصفحة: نحدّث مرة وحدة
+    if (document.hidden) return;
+    if (view === "book") loadBusy(true); if (view === "booking" && openToken) fetchOne();
+  });
   setInterval(() => {                                   // تحديث دوري: الخانات كل ٢٠ ثانية، والعدادات
-    if (view === "book") loadBusy();
+    if (document.hidden) return;                        // الصفحة بالخلفية: لا نضغط السيرفر
+    if (view === "book") loadBusy(true);
     if (view === "booking") renderOne();
     if (view === "owner") renderOwner();
   }, 20000);

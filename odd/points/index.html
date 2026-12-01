@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- صفحة تجربة خاصة: لا تظهر في محركات البحث -->
+<meta name="robots" content="noindex, nofollow">
+<title>نقاطي في odd | ولاء</title>
+<meta name="theme-color" content="#F8F6EC">
+<link rel="icon" href="/logos/odd.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* ===== ألوان odd، وولاء يلبسها ===== */
+:root{
+  --cream:#F8F6EC; --paper:#FFFDF7; --sand:#E9E3D4; --taupe:#8A7B6D;
+  --odd:#6C5A46; --ink:#3F3226; --soft:#7A6C5E;
+  --card:#4A3B2D; --deep:#35291F; --caramel:#D9B98C; --mist:#CDBBA5;
+  --ok:#3F7A55; --bad:#A4473B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--cream);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,.num,button{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.app{max-width:440px;margin:0 auto;padding:18px 16px 40px}
+
+/* الرأس */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.top .o{height:30px}
+.top .w{height:40px}
+h1{font-size:24px;font-weight:700;margin-bottom:2px}
+.sub{color:var(--soft);font-size:14.5px;margin-bottom:16px}
+.demo{background:var(--paper);border:1.5px dashed var(--taupe);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--soft);margin-bottom:16px}
+
+/* بطاقة الرصيد */
+.wcard{background:var(--card);color:#fff;border-radius:24px;padding:18px 18px 14px}
+.wcard .row1{display:flex;justify-content:space-between;align-items:center}
+.wcard .row1 img{height:32px}
+.wcard .who{font-size:13px;color:var(--mist);direction:ltr}
+.bal{font:700 50px/1 "Readex Pro",sans-serif;margin-top:14px}
+.bal small{font:500 14px "IBM Plex Sans Arabic",sans-serif;color:var(--mist);margin-right:6px}
+.track{position:relative;height:8px;border-radius:8px;background:rgba(255,255,255,.14);margin:24px 6px 30px}
+.track .fill{position:absolute;inset-block:0;right:0;border-radius:8px;background:var(--caramel);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.knot{position:absolute;top:50%;width:24px;height:24px;margin:-12px -12px 0 0;border-radius:50%;background:var(--deep);border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:.4s}
+.knot svg{width:12px;height:12px;stroke:var(--mist)}
+.knot.on{background:var(--caramel);border-color:var(--caramel)}
+.knot.on svg{stroke:var(--deep)}
+.knot span{position:absolute;top:27px;font-size:11px;color:var(--mist);white-space:nowrap}
+.next{font-size:14px;color:#F1E7D6}
+
+/* الأزرار */
+.acts{display:grid;gap:10px;margin:18px 0 8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:600 16px "Readex Pro",sans-serif;padding:14px;border-radius:999px;border:3px solid var(--odd);background:transparent;color:var(--odd);cursor:pointer}
+.btn.fill{background:var(--odd);color:var(--cream)}
+.btn svg{width:22px;height:22px}
+.btn:disabled{opacity:.5;cursor:wait}
+.hint{font-size:13px;color:var(--soft);text-align:center}
+
+/* الجوال */
+.phone{margin-top:14px;background:var(--paper);border:2px solid var(--sand);border-radius:16px;padding:12px}
+.phone label{font-size:13px;color:var(--soft)}
+.phone .in{display:flex;gap:8px;margin-top:6px}
+.phone input{flex:1;font:500 16px "IBM Plex Sans Arabic",sans-serif;border:2px solid var(--sand);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);direction:ltr;text-align:right}
+.phone .saved{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.link{background:none;border:0;color:var(--odd);font:600 13px "Readex Pro",sans-serif;cursor:pointer;text-decoration:underline}
+
+/* الكاميرا */
+.cam{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column}
+.cam video{flex:1;width:100%;object-fit:cover}
+.cam .frame{position:absolute;top:50%;left:50%;width:240px;height:240px;margin:-150px 0 0 -120px;border:3px solid var(--caramel);border-radius:22px;box-shadow:0 0 0 2000px rgba(0,0,0,.45)}
+.cam p{position:absolute;top:calc(50% + 110px);width:100%;text-align:center;color:#fff;font-size:15px}
+.cam .btn{position:absolute;bottom:28px;left:16px;right:16px;width:auto;background:var(--cream);border-color:var(--cream)}
+
+/* النتيجة */
+.res{margin-top:16px;border-radius:20px;padding:16px;background:var(--paper);border:3px solid var(--odd)}
+.res.err{border-color:var(--bad)}
+.res h2{font-size:19px;font-weight:600;display:flex;align-items:center;gap:8px}
+.res.ok h2{color:var(--ok)}
+.res.err h2{color:var(--bad)}
+.res .big{font:700 40px/1.1 "Readex Pro",sans-serif;color:var(--odd);margin:6px 0}
+.res .x2{display:inline-block;font:600 13px "Readex Pro",sans-serif;background:var(--caramel);color:var(--deep);border-radius:999px;padding:2px 10px;margin-right:6px;vertical-align:middle}
+.res dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin-top:10px;border-top:1.5px solid var(--sand);padding-top:10px}
+.res dt{color:var(--soft)}
+.res dd{text-align:left;font-weight:500;direction:ltr}
+.res .note{font-size:12.5px;color:var(--soft);margin-top:10px}
+
+/* الهدايا والسجل */
+h2.sec{font-size:17px;font-weight:600;margin:26px 0 8px}
+.list{list-style:none}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1.5px solid var(--sand);font-size:15px}
+.list li small{display:block;color:var(--soft);font-size:12.5px}
+.tag{font:600 13px "Readex Pro",sans-serif;border-radius:10px;padding:3px 10px;background:#F1E7D6;color:var(--card);white-space:nowrap}
+.ready .tag{background:var(--card);color:var(--cream)}
+.pts{font:600 15px "Readex Pro",sans-serif;color:var(--ok);white-space:nowrap}
+.empty{color:var(--soft);font-size:14px;padding:10px 0}
+.quiet{margin-top:14px;background:#F1E7D6;border-radius:14px;padding:10px 12px;font-size:14px}
+.quiet b{color:var(--card)}
+footer{margin-top:30px;text-align:center;color:var(--soft);font-size:12.5px}
+footer img{height:26px;margin:0 auto 6px}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <header class="top">
+    <img class="o" src="/logos/odd.png" alt="odd">
+    <img class="w" src="/logos/walaa-brown.png" alt="ولاء">
+  </header>
+
+  <h1>اجمع نقاطك</h1>
+  <p class="sub">صوّر باركود فاتورتك، وتنضاف نقاطك على طول.</p>
+  <p class="demo" id="demoNote"></p>
+
+  <!-- بطاقة الرصيد -->
+  <section class="wcard" aria-label="رصيدي">
+    <div class="row1">
+      <img src="/logos/walaa-white.png" alt="ولاء">
+      <span class="who" id="who"></span>
+    </div>
+    <div class="bal"><span id="bal">٠</span><small>نقطة</small></div>
+    <div class="track" id="track"><div class="fill" id="fill"></div></div>
+    <div class="next" id="next"></div>
+  </section>
+
+  <!-- رقم الجوال -->
+  <section class="phone" id="phoneBox">
+    <div id="phoneAsk">
+      <label for="phone">رقم جوالك (مرة وحدة بس)</label>
+      <div class="in"><input id="phone" inputmode="tel" placeholder="05XXXXXXXX" autocomplete="tel"><button class="btn fill" id="savePhone" style="width:auto;padding:10px 18px;border-width:2px">حفظ</button></div>
+    </div>
+    <div class="saved" id="phoneSaved" hidden><span>نقاطك على الرقم <b id="phoneShow" dir="ltr"></b></span><button class="link" id="changePhone">تغيير</button></div>
+  </section>
+
+  <!-- الأزرار -->
+  <div class="acts">
+    <button class="btn fill" id="scan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 13v3h3"/></svg>
+      صوّر باركود الفاتورة
+    </button>
+    <button class="btn" id="pick">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+      اختر صورة فاتورة من الألبوم
+    </button>
+    <input type="file" id="file" accept="image/*" hidden>
+    <p class="hint">تقدرين تصورين فاتورة ورقية، أو سكرين شوت لفاتورة جاهز أو هنقرستيشن.</p>
+  </div>
+
+  <!-- النتيجة -->
+  <section id="res" class="res" hidden aria-live="polite"></section>
+
+  <!-- الأوقات الهادية -->
+  <p class="quiet"><b>نقاط ×٢</b> على الفواتير من الساعة ٢ إلى ٥ العصر، لأنه وقت هادي في odd.</p>
+
+  <!-- الهدايا -->
+  <h2 class="sec">هدايا odd</h2>
+  <ul class="list" id="rewards"></ul>
+
+  <!-- السجل -->
+  <h2 class="sec">فواتيري</h2>
+  <ul class="list" id="hist"></ul>
+  <button class="link" id="reset" style="margin-top:12px">مسح التجربة والبدء من جديد</button>
+
+  <footer>
+    <img src="/logos/walaa-brown.png" alt="ولاء سهام">
+    مقعد · Maqad © ٢٠٢٦
+  </footer>
+</main>
+
+<!-- شاشة الكاميرا -->
+<div class="cam" id="cam" hidden>
+  <video id="video" playsinline muted></video>
+  <div class="frame"></div>
+  <p>وجّه الكاميرا على باركود الفاتورة</p>
+  <button class="btn" id="closeCam">إلغاء</button>
+</div>
+<canvas id="cv" hidden></canvas>
+
+<script src="jsQR.js"></script>
+<script>
+/* =====================================================================
+   ولاء سهام: تجربة جمع النقاط من باركود الفاتورة الضريبية (هيئة الزكاة)
+   الباركود فيه حقول TLV: ١ البائع، ٢ الرقم الضريبي، ٣ الوقت،
+   ٤ الإجمالي شامل الضريبة، ٥ الضريبة، ٦ بصمة الفاتورة
+   ===================================================================== */
+
+/* ===== إعدادات المكان ===== */
+const REWARDS = [                       // الهدايا: أصناف يبي odd يحركها
+  { p:150, n:"كوكيز",          s:"صنف يبي odd يحركه" },
+  { p:300, n:"قهوة مختصة",     s:"" },
+  { p:500, n:"حلا ومشروب",     s:"صنف يبي odd يحركه" },
+];
+const QUIET = { from:14, to:17, x:2 };  // الأوقات الهادية بتوقيت الرياض
+const KEY   = "walaa-odd-demo";         // مفتاح الحفظ في الجوال
+
+/* الأرقام الضريبية المقبولة لـ odd (المنشأة ممكن يكون لها أكثر من رقم).
+   ننسخها من باركود فاتورة odd نفسها، مو من الورقة.
+   للتجربة: نقدر نحدد رقم من الرابط، مثل /odd/points/?vat=310191627410003 */
+const ALLOWED_VAT = [
+  // "3XXXXXXXXXXXXX3",   ← رقم odd الضريبي يتحط هنا
+];
+const urlVat = new URLSearchParams(location.search).get("vat");
+if (urlVat && /^3\d{13}3$/.test(urlVat)) ALLOWED_VAT.push(urlVat);
+const LOCKED = ALLOWED_VAT.length > 0;
+
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const $  = id => document.getElementById(id);
+const MAX = REWARDS[REWARDS.length - 1].p;
+
+/* ===== الحفظ في الجوال (مع حماية لو التخزين مقفل) ===== */
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || { phone:"", tx:[] }; }
+  catch (e) { return { phone:"", tx:[] }; }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let state = load();
+const balance = () => state.tx.reduce((s, t) => s + t.points, 0);
+
+/* ===== قراءة باركود الهيئة ===== */
+function parseZatca(text) {
+  let bytes;
+  try { bytes = Uint8Array.from(atob(text.trim()), c => c.charCodeAt(0)); }
+  catch (e) { return null; }                       // مو باركود هيئة
+  const dec = new TextDecoder("utf-8"), out = {};
+  let i = 0;
+  while (i + 1 < bytes.length) {
+    const tag = bytes[i], len = bytes[i + 1], val = bytes.slice(i + 2, i + 2 + len);
+    if (i + 2 + len > bytes.length) return null;
+    out[tag] = tag <= 5 ? dec.decode(val) : btoa(String.fromCharCode(...val));
+    i += 2 + len;
+  }
+  if (!out[2] || !out[3] || !out[4]) return null;  // لازم الرقم الضريبي والوقت والمبلغ
+  return {
+    seller: out[1] || "",
+    vat:    out[2],
+    time:   parseTime(out[3]),
+    total:  parseFloat(out[4]),
+    tax:    parseFloat(out[5] || "0"),
+    // بصمة الفاتورة: نستخدم حقل ٦ إذا موجود، وإلا نركب بصمة من البيانات
+    id:     out[6] || [out[2], out[3], out[4], out[5]].join("|"),
+  };
+}
+// الوقت يجي بصيغ مختلفة: بعض الأنظمة بتوقيت عالمي (Z)، وبعضها بدون توقيت فنعتبره توقيت الرياض
+function parseTime(s) {
+  s = s.trim().replace(" ", "T");
+  if (!/[zZ]|[+-]\d\d:?\d\d$/.test(s)) s += "+03:00";
+  const d = new Date(s);
+  return isNaN(d) ? null : d;
+}
+const riyadhHour = d => (d.getUTCHours() + 3) % 24;
+
+/* ===== حساب النقاط وإضافتها ===== */
+function addInvoice(inv) {
+  if (!state.phone) return show("err", "اكتب رقم جوالك أول", "<p>اكتب رقمك فوق واضغط حفظ، وبعدها صوّر الفاتورة.</p>");
+  if (LOCKED && !ALLOWED_VAT.includes(inv.vat))
+    return show("err", "هذي الفاتورة مو من odd",
+      `<p>النقاط تنحسب على فواتير odd بس.</p><p class="note">الرقم الضريبي في الفاتورة: <span dir="ltr">${esc(inv.vat)}</span></p>`);
+  if (state.tx.some(t => t.id === inv.id))
+    return show("err", "هذي الفاتورة انضافت قبل", "<p>كل فاتورة تنحسب مرة وحدة بس.</p>");
+  const net   = Math.max(0, inv.total - inv.tax);           // النقاط على المبلغ بدون ضريبة
+  const quiet = inv.time && (h => h >= QUIET.from && h < QUIET.to)(riyadhHour(inv.time));
+  const points = Math.floor(net) * (quiet ? QUIET.x : 1);
+  if (points <= 0) return show("err", "المبلغ صغير", "<p>الفاتورة أقل من ريال، فما فيها نقاط.</p>");
+
+  const before = balance();
+  state.tx.unshift({ id:inv.id, seller:inv.seller, vat:inv.vat, time:inv.time && inv.time.toISOString(), total:inv.total, tax:inv.tax, points, quiet });
+  save();
+  const after = balance();
+  const opened = REWARDS.filter(r => before < r.p && after >= r.p);
+  const old = inv.time && (Date.now() - inv.time) > 4 * 3600e3;
+
+  show("ok", "تمت الإضافة 🎁",
+    `<div class="big"><span dir="ltr">+${AR(points)}</span> نقطة${quiet ? `<span class="x2">×٢ وقت هادي</span>` : ""}</div>` +
+    (opened.length ? `<p><b>انفتحت هدية: ${opened.map(r => r.n).join("، ")}</b></p>` : "") +
+    `<dl>
+       ${/^\d+$/.test(inv.seller) || !inv.seller ? "" : `<dt>البائع</dt><dd>${esc(inv.seller)}</dd>`}
+       <dt>الرقم الضريبي</dt><dd>${esc(inv.vat)}</dd>
+       <dt>وقت الفاتورة</dt><dd>${inv.time ? fmt(inv.time) : "—"}</dd>
+       <dt>الإجمالي</dt><dd>${inv.total.toFixed(2)} ريال</dd>
+       <dt>الضريبة</dt><dd>${inv.tax.toFixed(2)} ريال</dd>
+     </dl>` +
+    (old ? `<p class="note">هذي فاتورة قديمة. قبلناها لأنها تجربة، بس في النسخة الحقيقية ما تنقبل بعد ٤ ساعات.</p>` : ""));
+  draw();
+}
+const sellerName = inv => /^\d+$/.test(inv.seller) || !inv.seller ? "منشأة رقمها الضريبي " + inv.vat : inv.seller;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
+const fmt = d => d.toLocaleString("ar-SA-u-ca-gregory-nu-arab", { timeZone:"Asia/Riyadh", dateStyle:"medium", timeStyle:"short" });
+
+function show(kind, title, html) {
+  const r = $("res");
+  r.className = "res " + kind;
+  r.innerHTML = `<h2>${title}</h2>${html}`;
+  r.hidden = false;
+  r.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+
+/* ===== قراءة الباركود من صورة =====
+   نجرب أكثر من حجم، وإذا الباركود صغير داخل صورة كبيرة نقسمها لأجزاء ونقرأ كل جزء */
+function tryRegion(src, sx, sy, sw, sh, target, up) {
+  const cv = $("cv"), ctx = cv.getContext("2d", { willReadFrequently:true });
+  const s = up ? target / Math.max(sw, sh) : Math.min(1, target / Math.max(sw, sh));
+  cv.width = Math.round(sw * s); cv.height = Math.round(sh * s);
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(src, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+  const img = ctx.getImageData(0, 0, cv.width, cv.height);
+  const code = jsQR(img.data, img.width, img.height, { inversionAttempts:"dontInvert" });
+  return code && code.data ? code.data : null;
+}
+function decodeCanvas(src, w, h, fast) {
+  const sizes = fast ? [900, 600] : [3000, 1400, 1000];
+  for (const t of sizes) { const r = tryRegion(src, 0, 0, w, h, t); if (r) return r; }
+  if (fast) return null;
+  // الباركود صغير داخل صورة كبيرة: نقسم الصورة مربعات متداخلة ونكبّر كل مربع مرتين
+  for (const f of [0.6, 0.4]) {
+    const t = Math.round(Math.min(w, h) * f), step = Math.round(t / 2);
+    for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) {
+      const sw = Math.min(t, w - x), sh = Math.min(t, h - y);
+      if (sw < t / 2 || sh < t / 2) continue;
+      const r = tryRegion(src, x, y, sw, sh, Math.min(1200, t * 2), true);
+      if (r) return r;
+    }
+  }
+  return null;
+}
+function handleText(text) {
+  const inv = text && parseZatca(text);
+  if (!inv) return show("err", "ما قدرنا نقرأ الفاتورة",
+    "<p>تأكد إن الصورة فيها <b>الباركود المربع كامل</b> وواضح، وإن الفاتورة ضريبية.</p>");
+  addInvoice(inv);
+}
+
+$("pick").onclick = () => $("file").click();
+$("file").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image();
+  $("pick").disabled = true;
+  show("", "جاري قراءة الفاتورة…", "");
+  img.onload = () => setTimeout(() => {   // نترك الشاشة تتحدث قبل القراءة
+    const t = decodeCanvas(img, img.naturalWidth, img.naturalHeight);
+    URL.revokeObjectURL(img.src); $("pick").disabled = false; e.target.value = "";
+    handleText(t);
+  }, 30);
+  img.onerror = () => { $("pick").disabled = false; show("err", "ما انفتحت الصورة", "<p>جرّب صورة ثانية.</p>"); };
+  img.src = URL.createObjectURL(f);
+};
+
+/* ===== الكاميرا ===== */
+let stream = null, raf = 0;
+$("scan").onclick = async () => {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+    return show("err", "الكاميرا ما تشتغل هنا", "<p>استخدم «اختر صورة فاتورة» بدلها.</p>");
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" }, audio:false });
+  } catch (e) {
+    return show("err", "ما عطيتنا إذن الكاميرا", "<p>اسمح للمتصفح يستخدم الكاميرا، أو استخدم «اختر صورة فاتورة».</p>");
+  }
+  const v = $("video"); v.srcObject = stream; await v.play();
+  $("cam").hidden = false;
+  const tick = () => {
+    if (v.readyState >= 2) {
+      const t = decodeCanvas(v, v.videoWidth, v.videoHeight, true);
+      if (t && parseZatca(t)) { closeCam(); return handleText(t); }
+    }
+    raf = setTimeout(tick, 250);   // نحاول ٤ مرات بالثانية عشان ما نثقل الجوال
+  };
+  tick();
+};
+function closeCam() {
+  clearTimeout(raf);
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; $("cam").hidden = true;
+}
+$("closeCam").onclick = closeCam;
+
+/* ===== رقم الجوال ===== */
+function drawPhone() {
+  const has = !!state.phone;
+  $("phoneAsk").hidden = has; $("phoneSaved").hidden = !has;
+  $("phoneShow").textContent = state.phone;
+  $("who").textContent = has ? state.phone : "";
+}
+$("savePhone").onclick = () => {
+  const p = $("phone").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
+  if (!/^(05\d{8}|9665\d{8})$/.test(p)) return show("err", "رقم الجوال غير صحيح", "<p>اكتبه بهالشكل: 05XXXXXXXX</p>");
+  state.phone = p; save(); drawPhone(); $("res").hidden = true;
+};
+$("changePhone").onclick = () => { state.phone = ""; save(); drawPhone(); $("phone").focus(); };
+
+/* ===== الرسم ===== */
+function draw() {
+  const b = balance();
+  $("bal").textContent = AR(b);
+  $("fill").style.width = Math.min(100, b / MAX * 100) + "%";
+  const tr = $("track");
+  tr.querySelectorAll(".knot").forEach(k => k.remove());
+  REWARDS.forEach(r => {
+    const k = document.createElement("div");
+    k.className = "knot" + (b >= r.p ? " on" : "");
+    k.style.right = (r.p / MAX * 100) + "%";
+    k.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10v10M3 10h18M12 10S9.5 4 7 6s5 4 5 4 2.5-6 5-4-5 4-5 4"/></svg><span>${AR(r.p)}</span>`;
+    tr.appendChild(k);
+  });
+  const nx = REWARDS.find(r => r.p > b);
+  $("next").textContent = nx ? `باقي ${AR(nx.p - b)} نقطة على ${nx.n}` : "وصلت لكل الهدايا 🎉";
+
+  $("rewards").innerHTML = REWARDS.map(r =>
+    `<li class="${b >= r.p ? "ready" : ""}"><span>${r.n}${r.s ? `<small>${r.s}</small>` : ""}</span><span class="tag">${b >= r.p ? "جاهزة، وريها الكاشير" : AR(r.p) + " نقطة"}</span></li>`).join("");
+
+  $("hist").innerHTML = state.tx.length
+    ? state.tx.map(t => `<li><span>${esc(sellerName(t))}<small>${t.time ? fmt(new Date(t.time)) : ""} · ${t.total.toFixed(2)} ريال${t.quiet ? " · وقت هادي ×٢" : ""}</small></span><span class="pts" dir="ltr">+${AR(t.points)}</span></li>`).join("")
+    : `<li class="empty">لسا ما صورت أي فاتورة.</li>`;
+}
+$("reset").onclick = () => { state = { phone:state.phone, tx:[] }; save(); $("res").hidden = true; draw(); };
+
+$("demoNote").textContent = LOCKED
+  ? "نسخة تجربة: تقبل فواتير odd فقط، والنقاط تنحفظ في جوالك بس. في النسخة الحقيقية تنحفظ في النظام، وتنقبل الفاتورة خلال ٤ ساعات من الدفع."
+  : "نسخة تجربة: تقبل أي فاتورة ضريبية لين نضيف رقم odd الضريبي، والنقاط تنحفظ في جوالك بس.";
+drawPhone(); draw();
+</script>
+</body>
+</html>

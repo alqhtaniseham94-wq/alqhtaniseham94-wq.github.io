@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مقعد · احجز طاولتك</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=20261123">
 <script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
@@ -69,7 +69,7 @@
   <!-- حجزي -->
   <section id="v-mine" class="panel" hidden>
     <h2>وين حجزي؟</h2>
-    <p class="note">اكتب رقم جوالك أو رقم الحجز (مثل S4821). ما يحتاج كلمة مرور.</p>
+    <p class="note" id="mineNote">اكتب رقم جوالك أو رقم الحجز (مثل S4821). ما يحتاج كلمة مرور.</p>
     <form id="lookupForm" class="row nowrap">
       <input id="lookup" placeholder="05xxxxxxxx أو S4821" class="ltr">
       <button class="ghost" style="flex:none">ابحث</button>
@@ -119,6 +119,19 @@
         <button class="cta" id="mAdd">أضف الحجز</button>
       </div>
     </details>
+    <details class="panel" id="ptsPanel">
+      <summary>⭐ نقاط الولاء</summary>
+      <div class="stack">
+        <p class="note" id="ptsNote">كل ١ ريال = نقطة. اكتب جوال العميل ومبلغ الفاتورة.</p>
+        <div class="grid2">
+          <label for="pPhone">جوال العميل<input id="pPhone" inputmode="tel" class="ltr" placeholder="05xxxxxxxx"></label>
+          <label for="pAmount">مبلغ الفاتورة (ريال)<input id="pAmount" inputmode="decimal" class="ltr" placeholder="مثلاً 85"></label>
+        </div>
+        <div class="btns"><button class="cta" id="pAdd">أضف النقاط</button><button class="ghost" id="pCheck">اعرض الرصيد</button></div>
+        <p class="err" id="pErr" hidden></p>
+        <div id="pRes" class="stack"></div>
+      </div>
+    </details>
     <details class="panel">
       <summary>إعدادات المكان</summary>
       <div class="stack">
@@ -129,10 +142,12 @@
           <label for="sClose">يقفل<input id="sClose" type="time"></label>
           <label for="sGrace">مهلة التأخير (دقيقة)<input id="sGrace" type="number" min="5" max="60"></label>
           <label for="sMax">أكبر مجموعة<input id="sMax" type="number" min="1" max="50"></label>
+          <label for="sNoshow">يتقفل الحجز بعد كم مرة غياب (٠ = بدون قفل)<input id="sNoshow" type="number" min="0" max="20"></label>
           <label for="sMap" class="full">رابط الموقع في قوقل ماب<input id="sMap" class="ltr" placeholder="https://maps.app.goo.gl/…"></label>
         </div>
         <label for="sAbout">نبذة عن المكان<textarea id="sAbout" rows="3" placeholder="جملتين عن المكان وأجوائه"></textarea></label>
         <label for="sPolicies">السياسات والشروط (كل سطر = سياسة)<textarea id="sPolicies" rows="7" placeholder="مثال: نمسك الطاولة ١٥ دقيقة من وقت الحجز."></textarea></label>
+        <label for="sRewards">مكافآت النقاط (كل سطر: النقاط = المكافأة)<textarea id="sRewards" rows="3" placeholder="١٠٠ = قهوة مجانية"></textarea></label>
         <p class="note">لو كتبتي سياسات، العميل لازم يوافق عليها قبل ما يحجز.</p>
         <h3>الطاولات ومدة الجلسة لكل نوع</h3>
         <p class="note">العميل يشوف المدة قبل الحجز، ويجيه تنبيه قبل النهاية بـ ١٠ دقائق وعند انتهاء الوقت.</p>
@@ -160,6 +175,6 @@
 
   <footer class="foot"><span>مقعد</span><a href="#owner" id="ownerLink" hidden></a></footer>
 </div>
-<script src="/app.js"></script>
+<script src="/app.js?v=20261123"></script>
 </body>
 </html>

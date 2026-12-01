@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ڤايب VYB</title>
+<meta name="description" content="ڤايب VYB · قريباً في أبها">
+<meta name="theme-color" content="#3F5657">
+<meta property="og:title" content="ڤايب VYB">
+<meta property="og:description" content="We'll be vibing together · قريباً">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#4B6566;--deep:#3A4F50;--cream:#ECE4D4;--btn:rgba(236,228,212,.12);--btn-h:rgba(236,228,212,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--deep)}
+body{min-height:100vh;min-height:100dvh;color:var(--cream);font-family:"Readex Pro",system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse 90% 60% at 50% 30%,#56716F,var(--teal) 45%,var(--deep));position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.09) 50%,rgba(0,0,0,.09) calc(50% + 1px),transparent calc(50% + 2px)),
+             linear-gradient(180deg,transparent calc(45% - 1px),rgba(255,255,255,.07) 45%,rgba(0,0,0,.09) calc(45% + 1px),transparent calc(45% + 2px))}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:999px}
+main{max-width:460px;margin:0 auto;padding:16vh 20px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{width:180px}
+.hand{width:240px;margin-top:34px;opacity:.95}
+.soon{margin-top:14px;font-size:1rem;letter-spacing:.02em;opacity:.85}
+.icons{display:flex;gap:30px;margin-top:34px}
+.icons a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;transition:background .2s}
+.icons a:hover{background:var(--btn)}
+.icons svg{width:34px;height:34px}
+.btn{margin-top:30px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:20px;border-radius:999px;background:var(--btn);font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.2rem;letter-spacing:.08em;transition:background .2s}
+.btn:hover{background:var(--btn-h)}
+.btn small{font-family:"Readex Pro",sans-serif;font-size:.8rem;letter-spacing:0;opacity:.7}
+.btn[aria-disabled="true"]{cursor:default}
+footer{margin-top:auto;padding-top:60px;font-size:.72rem;opacity:.55}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="vyb-cream.png" alt="ڤايب VYB">
+  <img class="hand" src="vibing.png" alt="We'll be vibing together">
+  <p class="soon">قريباً</p>
+
+  <nav class="icons" aria-label="حساباتنا">
+    <a href="https://www.instagram.com/vyb_sa/" target="_blank" rel="noopener" aria-label="انستقرام">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@vyb.cafe" target="_blank" rel="noopener" aria-label="تيك توك">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.3A5.8 5.8 0 1 1 10.8 9.4v3.2a2.7 2.7 0 1 0 2.7 2.7V3h3.1z"/></svg>
+    </a>
+  </nav>
+
+  <!-- الموقع: لما يجهز رابط الخريطة، غيّري MAP_URL تحت -->
+  <a class="btn" id="loc" href="#" aria-disabled="true"><span dir="ltr">LOCATION</span><small id="locNote" dir="rtl">(قريباً)</small></a>
+
+  <footer>صُممت بواسطة <a href="https://maqad.app" target="_blank" rel="noopener">مقعد</a></footer>
+</main>
+<script>
+  const MAP_URL = "";   // ضعي رابط قوقل ماب هنا
+  const loc = document.getElementById("loc");
+  if (MAP_URL) { loc.href = MAP_URL; loc.target = "_blank"; loc.rel = "noopener"; loc.removeAttribute("aria-disabled"); document.getElementById("locNote").remove(); }
+  else loc.addEventListener("click", e => e.preventDefault());
+</script>
+</body>
+</html>

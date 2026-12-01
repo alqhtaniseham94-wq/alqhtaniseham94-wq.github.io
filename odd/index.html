@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- صفحة عرض خاصة: لا تظهر في محركات البحث -->
+<meta name="robots" content="noindex, nofollow">
+<title>odd × ولاء | حجز وولاء</title>
+<meta name="description" content="عرض خاص لـ odd: حجز طاولات وبرنامج ولاء بهوية odd، من رابط واحد وبدون تطبيق.">
+<meta name="theme-color" content="#F8F6EC">
+<link rel="icon" href="/logos/odd.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* ===== ألوان الهويتين: ولاء يلبس ألوان odd (بني وكريمي وكراميل) ===== */
+:root{
+  --cream:#F8F6EC; --paper:#FFFDF7; --sand:#E9E3D4; --taupe:#8A7B6D;
+  --odd:#6C5A46;   --bean:#3F3226;  --ink:#3F3226;  --soft:#7A6C5E;
+  --navy:#4A3B2D;  --deep:#35291F;  --sky:#D9B98C;  --ice:#F1E7D6; --mist:#CDBBA5;
+  --ok:#3F7A55;
+  --line:3px solid var(--odd);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;color-scheme:light}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num,.brandline{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+h2{font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.35;letter-spacing:-.2px}
+h3{font-size:19px;font-weight:600;line-height:1.5}
+.lead{color:var(--soft);font-size:18px;max-width:58ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px "Readex Pro",sans-serif;padding:13px 24px;border-radius:999px;text-decoration:none;border:var(--line);cursor:pointer;background:transparent;color:var(--odd)}
+.btn.fill{background:var(--odd);color:var(--cream)}
+.btn:hover{transform:translateY(-1px)}
+
+/* ===== الرأس ===== */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.pair{display:flex;align-items:center;gap:14px}
+.pair img.o{height:34px;width:auto}
+.pair img.w{height:54px;width:auto}
+.pair i{font-style:normal;color:var(--taupe);font-size:20px}
+.top small{color:var(--soft);font-size:14px}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:40px 0 96px}
+.hero h1{font-size:clamp(36px,6vw,62px);font-weight:700;line-height:1.2;letter-spacing:-.5px;color:var(--bean)}
+.hero .lead{font-size:19px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;color:var(--soft);font-size:15px}
+.facts b{display:block;color:var(--ink);font:600 17px "Readex Pro",sans-serif}
+
+/* ===== الجوال التجريبي (العنصر الأساسي) ===== */
+.phone{width:min(360px,100%);margin-inline:auto;border:var(--line);border-radius:44px;background:var(--paper);padding:14px;position:relative}
+.phone:before{content:"";display:block;width:84px;height:6px;border-radius:6px;background:var(--odd);margin:4px auto 10px}
+.screen{border-radius:32px;background:var(--cream);overflow:hidden;min-height:600px;display:flex;flex-direction:column}
+.shead{padding:18px 18px 12px;text-align:center}
+.shead img{height:30px;margin:0 auto 6px}
+.shead p{font-size:13px;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 14px;border:2px solid var(--odd);border-radius:999px;padding:3px}
+.tabs button{font:600 14px "Readex Pro",sans-serif;padding:8px;border:0;border-radius:999px;background:transparent;color:var(--odd);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--odd);color:var(--cream)}
+.pane{padding:16px 16px 18px;flex:1;display:flex;flex-direction:column}
+.pane[hidden]{display:none}
+.lbl{font-size:12.5px;color:var(--soft);margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 14px "IBM Plex Sans Arabic",sans-serif;border:2px solid var(--sand);background:var(--paper);color:var(--ink);border-radius:12px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--odd);background:var(--odd);color:var(--cream)}
+.chip:disabled{color:#BDB3A6;text-decoration:line-through;cursor:not-allowed;background:transparent}
+.field{width:100%;font:500 14px "IBM Plex Sans Arabic",sans-serif;border:2px solid var(--sand);background:var(--paper);border-radius:12px;padding:9px 12px;color:var(--ink)}
+.field+.field{margin-top:6px}
+.go{margin-top:auto;padding-top:14px}
+.go .btn{width:100%;justify-content:center;font-size:15px;padding:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.loc{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--odd);text-decoration:none;margin-top:10px;font-weight:600}
+.loc svg{width:16px;height:16px}
+.demo-tag{font-size:11.5px;color:var(--soft);text-align:center;margin-top:8px}
+.done{text-align:center;padding-top:26px}
+.tick{width:64px;height:64px;border-radius:50%;border:var(--line);margin:0 auto 12px;display:grid;place-items:center}
+.tick svg{width:30px;height:30px;stroke:var(--odd)}
+.done h3{font-size:22px}
+.ticket{border:2px dashed var(--taupe);border-radius:16px;padding:12px 14px;margin:16px 0 8px;text-align:right;font-size:14px}
+.ticket div{display:flex;justify-content:space-between;padding:3px 0}
+.ticket b{font-weight:600}
+
+/* بطاقة ولاء داخل الجوال */
+.wcard{background:var(--navy);color:#fff;border-radius:22px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.wcard .wtop{display:flex;justify-content:space-between;align-items:center}
+.wcard .wtop img.w{height:34px}
+.wcard .wtop img.o{height:18px;opacity:.95}
+.wbal{font:700 44px/1 "Readex Pro",sans-serif;margin-top:14px}
+.wbal small{font:500 14px "IBM Plex Sans Arabic",sans-serif;color:var(--mist);margin-right:6px}
+.wtrack{position:relative;height:8px;border-radius:8px;background:rgba(255,255,255,.14);margin:22px 4px 26px}
+.wtrack .fill{position:absolute;inset-block:0;right:0;border-radius:8px;background:var(--sky);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.knot{position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;margin-right:-11px;border-radius:50%;background:var(--deep);border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:.4s}
+.knot svg{width:12px;height:12px;stroke:var(--mist)}
+.knot.on{background:var(--sky);border-color:var(--sky)}
+.knot.on svg{stroke:var(--deep)}
+.knot span{position:absolute;top:24px;font-size:10.5px;color:var(--mist);white-space:nowrap}
+.wnext{font-size:13px;color:var(--ice)}
+.wlist{list-style:none;margin-top:12px;font-size:14px}
+.wlist li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--sand)}
+.wlist li b{font:600 13px "Readex Pro",sans-serif;color:var(--navy);background:var(--ice);border-radius:8px;padding:2px 8px}
+.wlist li.ready b{background:var(--navy);color:var(--cream)}
+.addbill{margin-top:10px}
+.toast{font-size:13px;text-align:center;color:var(--ok);min-height:20px;margin-top:6px;font-weight:600}
+
+/* ===== الأرقام ===== */
+.ledger{margin-top:40px;border-top:var(--line)}
+.row{display:grid;grid-template-columns:190px 1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1.5px solid var(--sand)}
+.row .num{font-size:clamp(30px,4.4vw,42px);font-weight:700;color:var(--odd);line-height:1.1}
+.row p{font-size:17px}
+.row a{font-size:13px;color:var(--soft);white-space:nowrap}
+.takeaway{margin-top:28px;font-size:19px;font-weight:500;max-width:62ch}
+.takeaway b{color:var(--odd)}
+
+/* ===== كيف يشتغل ===== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;counter-reset:s}
+.step{border:var(--line);border-radius:var(--r);padding:24px;background:var(--paper)}
+.step:before{counter-increment:s;content:counter(s,arabic-indic);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--odd);color:var(--cream);font:600 17px "Readex Pro",sans-serif;margin-bottom:14px}
+.step p{color:var(--soft);font-size:15.5px;margin-top:6px}
+
+/* ===== قسم ولاء (كحلي) ===== */
+.walaa{background:var(--navy);color:#fff}
+.walaa .lead{color:var(--mist)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.wgrid > img{width:min(360px,80%);margin-inline:auto}
+.perks{list-style:none;margin-top:28px}
+.perks li{padding:16px 0;border-top:1px solid rgba(255,255,255,.15)}
+.perks b{display:block;font:600 18px "Readex Pro",sans-serif;color:#fff}
+.perks span{color:var(--mist);font-size:15.5px}
+.smart{margin-top:30px;background:var(--deep);border-radius:var(--r);padding:22px 24px;border-right:4px solid var(--sky)}
+.smart b{color:var(--sky)}
+
+/* ===== المقارنة ===== */
+.tbl{margin-top:36px;overflow-x:auto;border:var(--line);border-radius:var(--r);background:var(--paper)}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:15.5px}
+th,td{padding:15px 16px;text-align:right;border-bottom:1.5px solid var(--sand);vertical-align:top}
+thead th{font:600 15px "Readex Pro",sans-serif;color:var(--soft);background:var(--cream)}
+tbody tr:last-child td{border-bottom:0}
+td.us,th.us{background:#F3EEE2}
+thead th.us{color:var(--odd)}
+.y{color:var(--ok);font-weight:700}
+.n{color:#B5AA9C}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+
+/* ===== الأسعار ===== */
+.plans{margin-top:36px;border-top:var(--line)}
+.plan{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:24px 0;border-bottom:1.5px solid var(--sand);align-items:center}
+.plan h3{font-size:21px}
+.plan p{color:var(--soft);font-size:15.5px;grid-column:1}
+.plan .price{grid-row:1/3;grid-column:2;text-align:left;font:700 34px/1.1 "Readex Pro",sans-serif;color:var(--odd)}
+.plan .price small{display:block;font:500 14px "IBM Plex Sans Arabic",sans-serif;color:var(--soft)}
+.plan.best{background:var(--paper);border:var(--line);border-radius:var(--r);padding:24px;margin:16px 0}
+.plan.best h3:after{content:"الأنسب لـ odd";font:600 12px "Readex Pro",sans-serif;background:var(--odd);color:var(--cream);border-radius:999px;padding:3px 10px;margin-right:10px;vertical-align:middle}
+.free{margin-top:22px;font-size:18px;font-weight:500}
+.free b{color:var(--odd)}
+
+/* ===== الأمان ===== */
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:32px}
+.trust div{padding:20px 0;border-top:1.5px solid var(--sand)}
+.trust p{color:var(--soft);font-size:15.5px;margin-top:4px}
+
+/* ===== التواصل والتذييل ===== */
+.end{text-align:center;padding:96px 0 60px}
+.end .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.dev{margin-top:26px;color:var(--soft);font-size:15px}
+footer{border-top:1.5px solid var(--sand);padding:26px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+footer img{height:34px}
+.brandline{font-weight:600;color:var(--odd)}
+
+/* ===== الجوال الصغير ===== */
+@media (max-width:860px){
+  section{padding:64px 0}
+  .hero,.wgrid{grid-template-columns:1fr;gap:44px}
+  .hero{padding-top:16px}
+  .steps{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:4px}
+  .top small{display:none}
+  .wgrid > img{width:220px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 16px}
+  .plan .price{font-size:26px}
+  .phone{border-radius:38px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="pair">
+      <img class="o" src="/logos/odd.png" alt="odd">
+      <i aria-hidden="true">×</i>
+      <img class="w" src="/logos/walaa-brown.png" alt="ولاء سهام">
+    </div>
+    <small>عرض خاص لـ odd</small>
+  </header>
+
+  <!-- ===== البداية ===== -->
+  <div class="hero">
+    <div>
+      <h1>خلّ طاولات odd تنحجز لحالها، وعملاءها يرجعون.</h1>
+      <p class="lead">حجز طاولات وبرنامج نقاط بهوية odd، من رابط واحد في البايو. العميل ما يحمّل تطبيق، وأنتم ما تردون على رسائل الحجز.</p>
+      <div class="cta">
+        <a class="btn fill" href="#try">جرّب الحجز</a>
+        <a class="btn" href="#plans">الأسعار</a>
+      </div>
+      <div class="facts">
+        <div><b>بدون تطبيق</b>يشتغل من المتصفح</div>
+        <div><b>تأكيد فوري</b>بدون تدخل موظف</div>
+        <div><b>الشهر الأول</b>مجاني</div>
+      </div>
+    </div>
+
+    <!-- الجوال التجريبي: حجز + نقاط -->
+    <div class="phone" id="try" aria-label="تجربة الحجز والنقاط">
+      <div class="screen">
+        <div class="shead">
+          <img src="/logos/odd.png" alt="odd">
+          <p>احجز طاولتك</p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="pBook" id="tBook">الحجز</button>
+          <button role="tab" aria-selected="false" aria-controls="pPts" id="tPts">نقاطي</button>
+        </div>
+
+        <!-- تبويب الحجز -->
+        <div class="pane" id="pBook" role="tabpanel" aria-labelledby="tBook">
+          <div id="bookForm" style="display:flex;flex-direction:column;flex:1">
+            <div class="lbl">اليوم</div>
+            <div class="chips" data-group="day"></div>
+            <div class="lbl">عدد الأشخاص</div>
+            <div class="chips" data-group="ppl"></div>
+            <div class="lbl">الوقت</div>
+            <div class="chips" data-group="time"></div>
+            <div class="lbl">بياناتك</div>
+            <input class="field" id="nm" placeholder="الاسم" autocomplete="off">
+            <input class="field" id="ph" placeholder="رقم الجوال" inputmode="tel" autocomplete="off">
+            <div class="go"><button class="btn fill" id="confirm" disabled>تأكيد الحجز</button></div>
+            <a class="loc" id="locLink" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              موقع odd على الخريطة
+            </a>
+            <a class="loc" href="/odd/book/" style="margin-top:4px">جرّب اختيار مقعدك على مخطط odd</a>
+          </div>
+          <div id="bookDone" class="done" hidden>
+            <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h3>تم الحجز</h3>
+            <div class="ticket" id="ticket"></div>
+            <p style="font-size:13px;color:var(--soft)">يظهر الحجز الحين في لوحة odd مباشرة.</p>
+            <div class="go"><button class="btn" id="again">حجز جديد</button></div>
+          </div>
+          <p class="demo-tag">عرض تجريبي: ما يتسجل أي حجز فعلي</p>
+        </div>
+
+        <!-- تبويب النقاط -->
+        <div class="pane" id="pPts" role="tabpanel" aria-labelledby="tPts" hidden>
+          <div class="wcard">
+            <div class="wtop">
+              <img class="w" src="/logos/walaa-white.png" alt="ولاء">
+              <img class="o" src="/logos/odd-cream.png" alt="odd">
+            </div>
+            <div class="wbal"><span id="bal">٣٤٠</span><small>نقطة</small></div>
+            <div class="wtrack" id="track"><div class="fill" id="fill"></div></div>
+            <div class="wnext" id="next"></div>
+          </div>
+          <ul class="wlist" id="rewards"></ul>
+          <div class="go addbill"><button class="btn fill" id="addBill">العميل يصوّر فاتورة ٨٥ ريال</button><a class="loc" href="/odd/points/">جرّب بفاتورة حقيقية من جوالك</a></div>
+          <div class="toast" id="toast" role="status"></div>
+          <p class="demo-tag">عرض تجريبي: الهدايا والأرقام أمثلة يحددها odd</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== السوق بالأرقام ===== -->
+<section id="numbers" style="background:var(--paper);border-block:1.5px solid var(--sand)">
+  <div class="wrap">
+    <h2>المنافسة في عسير كبيرة، والعميل اللي يرجع هو الفرق.</h2>
+    <p class="lead">أرقام رسمية من غرفة أبها ومصادر السوق، عشان القرار يكون على أساس واضح.</p>
+    <div class="ledger">
+      <div class="row"><span class="num">٣٬٠١٩</span><p>مطعم وكوفي في منطقة عسير، منها <b>٧٤٤</b> في خميس مشيط و<b>٣٥٣</b> في أبها.</p><a href="https://www.abhacci.org.sa/Files/PDF/Cafee.pdf" target="_blank" rel="noopener">غرفة أبها، ٢٠٢٣</a></div>
+      <div class="row"><span class="num">١٬٦٦٠</span><p>رخصة مطاعم ومقاهي جديدة في عسير خلال سنة واحدة. عسير رابع منطقة في المملكة.</p><a href="https://www.abhacci.org.sa/Files/PDF/Cafee.pdf" target="_blank" rel="noopener">غرفة أبها، ٢٠٢٣</a></div>
+      <div class="row"><span class="num">٣٠٪</span><p>من المطاعم أغلقت في ٢٠٢٢ بسبب ضعف الخبرة في الإدارة، ومن أسباب الإغلاق: تسويق غير فعّال وتغيّر تفضيلات العملاء.</p><a href="https://www.abhacci.org.sa/Files/PDF/%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%A8%D8%A7%D8%A8%20%D8%A7%D8%BA%D9%84%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%B9%D8%B3%D9%8A%D8%B1%20(%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D8%AD%D8%A7%D9%84%D8%A9%20%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%87%D9%8A).pdf" target="_blank" rel="noopener">غرفة أبها، ٢٠٢٤</a></div>
+      <div class="row"><span class="num">٢٩٪</span><p>حصة الكوفيهات من سوق المطاعم والمقاهي في المملكة، اللي حجمه ٧٥ مليار ريال.</p><a href="https://www.abhacci.org.sa/Files/PDF/Cafee.pdf" target="_blank" rel="noopener">غرفة أبها، ٢٠٢٣</a></div>
+      <div class="row"><span class="num">١٥٪</span><p>نمو الإنفاق على برامج الولاء في السعودية خلال ٢٠٢٥، ووصل ٨٤٢ مليون دولار.</p><a href="https://thecoins.app/en/blog/best-loyalty-app-saudi-arabia/" target="_blank" rel="noopener">ResearchAndMarkets</a></div>
+    </div>
+    <p class="takeaway">كل سنة تفتح مئات الأماكن الجديدة حولكم. اللي يثبّت odd هو <b>عميل يحجز بسهولة، ويرجع لأن عنده نقاط عندكم</b>.</p>
+  </div>
+</section>
+
+<!-- ===== كيف يشتغل ===== -->
+<section>
+  <div class="wrap">
+    <h2>كيف يشتغل مع odd؟</h2>
+    <p class="lead">ثلاث خطوات، والموظف يتعلمها في خمس دقايق.</p>
+    <div class="steps">
+      <div class="step"><h3>العميل يحجز من البايو</h3><p>يفتح رابط odd، يختار اليوم والوقت وعدد الأشخاص. الأوقات الممتلئة تتقفل تلقائياً، فما يصير حجزين على نفس الطاولة.</p></div>
+      <div class="step"><h3>الحجز يوصلكم لحظياً</h3><p>لوحة odd تعرض الحجوزات أول بأول: وصل، ما حضر، تمديد الجلسة، واتصال بالعميل بضغطة. وتضيفون حجوزات الجلسات المباشرة بنفسكم.</p></div>
+      <div class="step"><h3>يجمع نقاط ويرجع</h3><p>بعد الدفع، العميل يصوّر باركود فاتورته وتنضاف نقاطه، والكاشير ما يسوي شي. يشوف رصيده وكم باقي على هديته، ويرجع يكمّلها.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ولاء ===== -->
+<section class="walaa">
+  <div class="wrap wgrid">
+    <div>
+      <h2>ولاء: نقاط بهوية odd، تخدم مبيعاتكم.</h2>
+      <p class="lead">برنامج نقاط بسيط للعميل، وذكي لكم.</p>
+      <ul class="perks">
+        <li><b>كل ريال بنقطة</b><span>odd يحدد هداياه ومتى تنفتح، مثل ٣٠٠ نقطة = قهوة مختصة.</span></li>
+        <li><b>نقاط ×٢ في الأوقات الهادية</b><span>وقت الفاتورة مكتوب في الباركود، فالنقاط تتضاعف تلقائياً لو جاء العميل العصر مثلاً، ويمتلي odd وقت الفراغ.</span></li>
+        <li><b>صوّر الفاتورة، وخلاص</b><span>العميل يصوّر باركود الفاتورة اللي يطبعها كاشيركم أصلاً. بدون تطبيق، بدون بطاقة، وبدون ربط مع نظام الكاشير.</span></li>
+        <li><b>بيانات عملائكم لكم</b><span>ما نعرض عملاء odd لأي مكان ثاني، ولا نشاركهم مع أحد.</span></li>
+      </ul>
+      <div class="smart"><b>هدايا مدروسة:</b> نقرأ مبيعات odd ونقترح الهدايا من الأصناف اللي تبون تحرّكونها، فالمكافأة تصير دعاية لمنتج بدل ما تكون تكلفة.</div>
+    </div>
+    <img src="/logos/walaa-white.png" alt="ولاء سهام">
+  </div>
+</section>
+
+<!-- ===== المقارنة ===== -->
+<section>
+  <div class="wrap">
+    <h2>وش الفرق عن الموجود في السوق؟</h2>
+    <p class="lead">أغلب الحلول تبيع الولاء لحاله. هنا الحجز والولاء في رابط واحد وبسعر واحد.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th class="us">مقعد + ولاء</th><th>ولاء فودكس</th><th>بونات</th><th>LoyaltyPass</th><th>TheCoins</th></tr></thead>
+        <tbody>
+          <tr><td>السعر المعلن</td><td class="us"><b>٢٤٩ ريال/شهر</b><br>حجز وولاء معاً</td><td>عند الطلب<br>إضافة على فودكس</td><td>عند الطلب</td><td>من ١٠٩ ريال/شهر</td><td>من ٧٩ دولار/شهر<br>(≈ ٢٩٦ ريال)</td></tr>
+          <tr><td>حجز طاولات</td><td class="us y">نعم</td><td class="n">غير مذكور</td><td class="n">غير مذكور</td><td class="n">غير مذكور</td><td class="n">غير مذكور</td></tr>
+          <tr><td>نقاط ولاء</td><td class="us y">نعم</td><td class="y">نعم</td><td class="y">نعم</td><td class="y">نعم</td><td class="y">نعم</td></tr>
+          <tr><td>هوية المكان على صفحة العميل</td><td class="us y">نعم، شعار وألوان odd</td><td class="n">—</td><td class="n">داخل تطبيق بونات</td><td class="y">نعم</td><td class="y">نعم</td></tr>
+          <tr><td>تطوير ودعم من المنطقة</td><td class="us y">نعم، من أبها</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">حسب المعلن في مواقعهم وصفحات المقارنة، نوفمبر ٢٠٢٦. «غير مذكور» يعني الميزة ما هي ضمن الخدمة المعلنة.</p>
+  </div>
+</section>
+
+<!-- ===== الأسعار ===== -->
+<section id="plans" style="background:var(--paper);border-block:1.5px solid var(--sand)">
+  <div class="wrap">
+    <h2>الأسعار</h2>
+    <p class="lead">اشتراك شهري، بدون عقد طويل وبدون أجهزة.</p>
+    <div class="plans">
+      <div class="plan"><h3>الحجز</h3><p>رابط حجز بهوية odd، لوحة إدارة لحظية، إعدادات الدوام والطاولات.</p><div class="price">١٩٩<small>ريال / شهر</small></div></div>
+      <div class="plan"><h3>ولاء</h3><p>نقاط برقم الجوال، هدايا يحددها odd، رصيد وسجل لكل عميل.</p><div class="price">١٢٩<small>ريال / شهر</small></div></div>
+      <div class="plan best"><h3>الحجز + ولاء</h3><p>الاثنين في رابط واحد، مع اقتراح الهدايا من مبيعاتكم.</p><div class="price">٢٤٩<small>ريال / شهر</small></div></div>
+    </div>
+    <p class="free"><b>الشهر الأول مجاني</b>، وأجهز صفحة odd خلال يوم من استلام البيانات.</p>
+  </div>
+</section>
+
+<!-- ===== الأمان والأداء ===== -->
+<section>
+  <div class="wrap">
+    <h2>مبني بأمان من البداية</h2>
+    <div class="trust">
+      <div><h3>ما يصير حجزين على طاولة</h3><p>الحجز يتأكد من قاعدة البيانات مباشرة، حتى لو حجز شخصين بنفس الثانية.</p></div>
+      <div><h3>خصوصية الحجوزات</h3><p>البحث عن الحجز محدود لكل جهاز بالساعة، فما أحد يقدر يتصفح حجوزات غيره.</p></div>
+      <div><h3>بيانات odd معزولة</h3><p>كل مكان له بياناته المفصولة بصلاحيات على مستوى قاعدة البيانات، ولا مكان يشوف بيانات غيره.</p></div>
+      <div><h3>لوحة لحظية وسريعة</h3><p>الحجوزات توصل اللوحة أول بأول عبر اتصال مباشر، بدون تحديث يدوي وبدون ضغط على الجوال.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الخاتمة ===== -->
+<section class="end">
+  <div class="wrap">
+    <img src="/logos/odd.png" alt="odd" style="height:56px;margin:0 auto 20px">
+    <h2>نبدأ مع odd هذا الأسبوع؟</h2>
+    <p class="lead" style="margin-inline:auto">أرسلوا الشعار، الدوام، وعدد الطاولات. وخلال يوم يكون رابط odd جاهز تجربونه شهر كامل مجاناً.</p>
+    <div class="cta">
+      <a class="btn fill" id="wa" target="_blank" rel="noopener" hidden>تواصل واتساب</a>
+      <a class="btn" href="#try">جرّب الحجز مرة ثانية</a>
+    </div>
+    <p class="dev">صُمم وطُوّر في أبها بواسطة م. سهام القحطاني</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© ٢٠٢٦ سهام أحمد القحطاني. جميع الحقوق محفوظة.</span>
+    <span class="pair"><span class="brandline">مقعد · Maqad</span><img src="/logos/walaa-brown.png" alt="ولاء سهام"></span>
+  </div>
+</footer>
+
+<script>
+/* ===== إعدادات الصفحة ===== */
+const MAP_URL  = "https://maps.app.goo.gl/ri6jUZns265F2TZU8";  // موقع odd
+const WHATSAPP = "";  // رقم الواتساب بالصيغة الدولية بدون + مثل 9665XXXXXXXX، وإذا فاضي يختفي الزر
+
+/* أرقام عربية */
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const $ = id => document.getElementById(id);
+
+$("locLink").href = MAP_URL;
+if (WHATSAPP) { const w = $("wa"); w.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("السلام عليكم، شفت عرض odd وحاب نبدأ"); w.hidden = false; }
+
+/* ===== تجربة الحجز ===== */
+const days = (() => {               // اليوم + يومين بعده
+  const names = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  const t = new Date();
+  return [0,1,2].map(i => { const d = new Date(t); d.setDate(t.getDate()+i); return i===0?"اليوم":i===1?"بكرة":names[d.getDay()]; });
+})();
+const ppl   = [2,3,4,5,6];
+const times = ["٤:٠٠ م","٥:٠٠ م","٦:٠٠ م","٧:٠٠ م","٨:٠٠ م","٩:٠٠ م","١٠:٠٠ م","١١:٠٠ م"];
+const full  = { "اليوم":[3,4], "بكرة":[5] };   // أوقات ممتلئة للتجربة
+const pick  = { day: "اليوم", ppl: 2, time: null };
+
+function chips(group, items, label) {
+  const box = document.querySelector(`[data-group=${group}]`);
+  box.innerHTML = "";
+  items.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = label ? label(v) : v;
+    b.setAttribute("aria-pressed", pick[group] === v);
+    if (group === "time" && (full[pick.day] || []).includes(i)) b.disabled = true;
+    b.onclick = () => { pick[group] = v; if (group === "day") pick.time = null; render(); };
+    box.appendChild(b);
+  });
+}
+function render() {
+  chips("day", days);
+  chips("ppl", ppl, AR);
+  chips("time", times);
+  check();
+}
+function check() {
+  const ok = pick.time && $("nm").value.trim().length > 1 && $("ph").value.replace(/\D/g,"").length >= 9;
+  $("confirm").disabled = !ok;
+}
+$("nm").oninput = check; $("ph").oninput = check;
+$("confirm").onclick = () => {
+  $("ticket").innerHTML =
+    `<div><span>الاسم</span><b>${$("nm").value.trim().replace(/[<>&]/g,"")}</b></div>` +
+    `<div><span>اليوم</span><b>${pick.day}</b></div>` +
+    `<div><span>الوقت</span><b>${pick.time}</b></div>` +
+    `<div><span>الأشخاص</span><b>${AR(pick.ppl)}</b></div>`;
+  $("bookForm").style.display = "none"; $("bookDone").hidden = false;
+};
+$("again").onclick = () => {
+  pick.time = null; $("nm").value = ""; $("ph").value = "";
+  $("bookDone").hidden = true; $("bookForm").style.display = "flex"; render();
+};
+render();
+
+/* ===== تبويبات الجوال ===== */
+document.querySelectorAll(".tabs button").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === t));
+  $("pBook").hidden = t.id !== "tBook";
+  $("pPts").hidden  = t.id !== "tPts";
+});
+
+/* ===== تجربة النقاط ===== */
+const rewards = [ { p:150, n:"كوكيز" }, { p:300, n:"قهوة مختصة" }, { p:500, n:"حلا ومشروب" } ];
+const MAX = rewards[rewards.length-1].p;
+let bal = 340;
+
+function drawPoints() {
+  $("bal").textContent = AR(bal);
+  $("fill").style.width = Math.min(100, bal / MAX * 100) + "%";
+  const tr = $("track");
+  tr.querySelectorAll(".knot").forEach(k => k.remove());
+  rewards.forEach(r => {
+    const k = document.createElement("div");
+    k.className = "knot" + (bal >= r.p ? " on" : "");
+    k.style.right = (r.p / MAX * 100) + "%";
+    k.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10v10M3 10h18M12 10S9.5 4 7 6s5 4 5 4 2.5-6 5-4-5 4-5 4"/></svg><span>${AR(r.p)}</span>`;
+    tr.appendChild(k);
+  });
+  const nx = rewards.find(r => r.p > bal);
+  $("next").textContent = nx ? `باقي ${AR(nx.p - bal)} نقطة على ${nx.n}` : "وصلت لكل الهدايا";
+  $("rewards").innerHTML = rewards.map(r =>
+    `<li class="${bal >= r.p ? "ready" : ""}"><span>${r.n}</span><b>${bal >= r.p ? "جاهزة" : AR(r.p) + " نقطة"}</b></li>`).join("");
+}
+$("addBill").onclick = () => {
+  const before = bal; bal += 85;
+  const opened = rewards.filter(r => before < r.p && bal >= r.p);
+  $("toast").textContent = opened.length ? `أُضيفت ٨٥ نقطة، وانفتحت هدية: ${opened.map(r=>r.n).join("، ")}` : "أُضيفت ٨٥ نقطة";
+  if (bal > MAX + 100) bal = 340;   // نرجع للبداية عشان تتكرر التجربة
+  drawPoints();
+};
+drawPoints();
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- نموذج مقترح: لا يظهر في محركات البحث، وليس موقع زويّة الرسمي -->
+<meta name="robots" content="noindex, nofollow">
+<title>زويّة · نموذج مقترح</title>
+<meta name="theme-color" content="#4E1A0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* ===== ألوان زويّة: عنابي وكريمي وورق قديم ===== */
+:root{
+  --wine:#4E1A0E; --wine2:#5F2414; --clay:#A8633A; --sand:#C99A6E;
+  --paper:#F4EADB; --cream:#FBF5EC; --ink:#3B1A10; --soft:#7E5B48; --line:#E6D6C0; --live:#5E7A45;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--paper);color:var(--ink);font:400 16.5px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.btn{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+.ruqaa{font-family:"Aref Ruqaa",serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+.concept{background:var(--ink);color:var(--paper);font-size:12.5px;text-align:center;padding:6px 14px}
+
+/* الواجهة */
+.hero{background:var(--wine);color:var(--cream);text-align:center;padding:46px 18px 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.08),transparent 60%)}
+.hero > *{position:relative}
+.hero .name{font-size:76px;line-height:1.1;font-weight:700;color:#F1E2CC}
+.hero .tag{font:500 15px "Readex Pro",sans-serif;letter-spacing:.22em;color:var(--sand);direction:ltr;margin-top:8px}
+.hero .sub{font-size:18px;color:#E8D5BD;margin-top:2px}
+.status{display:inline-flex;align-items:center;gap:8px;margin:20px 0 22px;font-size:14.5px;background:rgba(255,255,255,.08);padding:6px 14px;border-radius:999px}
+.status i{width:9px;height:9px;border-radius:50%;background:#9BC07A;box-shadow:0 0 0 4px rgba(155,192,122,.2)}
+.status.closed i{background:#E08A70;box-shadow:0 0 0 4px rgba(224,138,112,.2)}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:500;font-size:15px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--sand);color:var(--cream);background:transparent;cursor:pointer}
+.btn.fill{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+.btn.dark{background:var(--wine);color:var(--cream);border-color:var(--wine)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* التنقل */
+.tabs{position:sticky;top:0;z-index:4;background:rgba(244,234,219,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;font:500 14.5px "Readex Pro",sans-serif;color:var(--soft);padding:6px 14px;border-radius:999px}
+.tabs a:hover{background:var(--cream);color:var(--ink)}
+
+section{padding:52px 0}
+.head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.head h2{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:38px;line-height:1.2;color:var(--wine)}
+.lead{color:var(--soft);font-size:15.5px}
+
+/* المنيو: صفحات دفتر */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.page{background:var(--cream);border-radius:6px;padding:20px 20px 14px;background-image:repeating-linear-gradient(180deg,transparent 0 33px,var(--line) 33px 34px);box-shadow:0 1px 0 var(--line),0 8px 20px rgba(78,26,14,.06)}
+.page h3{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:26px;color:var(--wine);text-align:center;margin-bottom:6px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;height:34px}
+.row span{font-size:16px}
+.row small{color:var(--soft);font-size:12.5px;white-space:nowrap}
+.row b{font:600 15.5px "Readex Pro",sans-serif;color:var(--wine);white-space:nowrap;min-width:58px;text-align:left}
+.allergy{font-size:13px;color:var(--soft);margin-top:12px}
+.note{font-size:12.5px;color:var(--soft);margin-top:14px}
+
+/* الحجز */
+.bookcard{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--cream);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;flex-wrap:wrap}
+.bookcard .head h2{font-size:32px}
+
+/* الضيافة */
+.cater{background:var(--wine);color:var(--cream)}
+.cater .head h2{color:#F1E2CC}
+.cater .lead{color:#E3CDB2}
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.pack{background:var(--wine2);border:1.5px solid rgba(201,154,110,.35);border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;color:var(--cream);font-family:inherit}
+.pack b{display:block;font:600 24px "Readex Pro",sans-serif}
+.pack span{font-size:13px;color:#E3CDB2}
+.pack em{display:block;font:normal 600 16px "Readex Pro",sans-serif;color:var(--sand);margin-top:6px}
+.pack[aria-pressed=true]{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+.pack[aria-pressed=true] span,.pack[aria-pressed=true] em{color:var(--clay)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.form label{font-size:13px;color:#E3CDB2;display:grid;gap:4px}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:500 15.5px "IBM Plex Sans Arabic",sans-serif;border:1.5px solid rgba(201,154,110,.4);background:rgba(255,255,255,.06);color:var(--cream);border-radius:12px;padding:10px 12px;width:100%}
+.form select option{color:#000}
+.form textarea{resize:vertical;min-height:70px}
+.form .btn{grid-column:1/-1;margin-top:4px}
+.err{grid-column:1/-1;color:#F3B39F;font-size:13.5px;min-height:18px}
+
+/* معاينة الطلب */
+.preview{margin-top:18px;background:var(--cream);color:var(--ink);border-radius:16px;padding:18px}
+.preview h3{font-size:18px;color:var(--wine);display:flex;align-items:center;gap:8px}
+.bubble{background:#DCF8C6;color:#1F2C1A;border-radius:12px 12px 2px 12px;padding:12px 14px;margin:12px 0;white-space:pre-line;font-size:14.5px;line-height:1.7;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.preview .cta{justify-content:flex-start}
+.wa{background:#25D366;border-color:#25D366;color:#fff}
+
+/* الزيارة */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours span{color:var(--soft)}
+.addr{background:var(--cream);border-radius:14px;padding:18px}
+.addr b{display:block;font:600 17px "Readex Pro",sans-serif;color:var(--wine)}
+.addr p{color:var(--soft);font-size:15px;margin:4px 0 12px}
+
+footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--soft);font-size:12.5px;text-align:center}
+footer .ruqaa{font-size:28px;color:var(--wine);display:block;margin-bottom:4px}
+
+@media (max-width:720px){
+  .book,.visit{grid-template-columns:1fr}
+  .packs{grid-template-columns:repeat(2,1fr)}
+  .form{grid-template-columns:1fr}
+  .hero .name{font-size:64px}
+  .hero .tag{letter-spacing:.14em;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="concept">نموذج مقترح لزويّة من مقعد · © ٢٠٢٦ م. سهام القحطاني</div>
+
+<header class="hero">
+  <div class="name ruqaa">زويّة</div>
+  <div class="tag">COFFEE HOUSE</div>
+  <div class="sub">حِكاية حارة</div>
+  <div class="status" id="status"><i></i><span id="statusText"></span></div>
+  <div class="cta">
+    <a class="btn fill" href="/zawiya/book/">احجز طاولتك</a>
+    <a class="btn" href="#cater">اطلب ضيافة لمناسبتك</a>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="أقسام الصفحة"><div class="wrap">
+  <a href="#menu">المنيو</a><a href="#book">الحجز</a><a href="#cater">الضيافة</a><a href="#visit">الدوام والموقع</a>
+</div></nav>
+
+<!-- ===== المنيو ===== -->
+<section id="menu"><div class="wrap">
+  <div class="head"><h2>المنيو</h2></div>
+  <p class="lead">الأسعار والسعرات الحرارية لكل صنف.</p>
+  <div class="book" id="menuBook"></div>
+  <p class="allergy">مسببات الحساسية في الحلويات: البيض، المكسرات، القمح، الحليب.</p>
+  <p class="note">الأسعار من المنيو المنشور في حساب زويّة، وممكن تتغير.</p>
+</div></section>
+
+<!-- ===== الحجز ===== -->
+<section id="book" style="padding-top:8px"><div class="wrap">
+  <div class="bookcard">
+    <div><div class="head"><h2>احجز طاولتك</h2></div>
+    <p class="lead">اختر اليوم والوقت، وبعدها اختر طاولتك بنفسك على مخطط زويّة. الحجز يتأكد على طول.</p></div>
+    <a class="btn dark" href="/zawiya/book/">احجز الحين</a>
+  </div>
+</div></section>
+
+<!-- ===== الضيافة ===== -->
+<section class="cater" id="cater"><div class="wrap">
+  <div class="head"><h2>زويّة معكم في مناسباتكم</h2></div>
+  <p class="lead">اختر الباقة والتاريخ، وطلبك يوصلنا مرتب على الواتساب.</p>
+  <div class="packs" id="packs"></div>
+  <form class="form" id="form" novalidate>
+    <label>تاريخ المناسبة<input type="date" id="fDate" required></label>
+    <label>نوع المناسبة<select id="fType"><option>زواج</option><option>عزيمة عائلية</option><option>اجتماع عمل</option><option>مؤتمر أو احتفال</option><option>أخرى</option></select></label>
+    <label>الاسم<input id="fName" autocomplete="name"></label>
+    <label>رقم الجوال<input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr" style="text-align:right"></label>
+    <label class="full">ملاحظات (اختياري)<textarea id="fNote" placeholder="المكان، الوقت، أو أي طلب خاص"></textarea></label>
+    <p class="err" id="fErr" role="alert"></p>
+    <button class="btn fill" type="submit">جهّز الطلب</button>
+  </form>
+  <div class="preview" id="preview" hidden>
+    <h3>✅ طلبك جاهز</h3>
+    <p class="lead" style="color:var(--soft)">هذي الرسالة اللي بتوصل زويّة:</p>
+    <div class="bubble" id="bubble"></div>
+    <div class="cta"><a class="btn wa" id="waBtn" target="_blank" rel="noopener">أرسل الطلب عبر واتساب</a><button class="btn dark" type="button" id="editBtn">تعديل</button></div>
+  </div>
+</div></section>
+
+<!-- ===== الدوام والموقع ===== -->
+<section id="visit"><div class="wrap visit">
+  <div>
+    <div class="head"><h2>أوقات العمل</h2></div>
+    <div class="hours">
+      <div><span>السبت إلى الخميس</span><b>٧ الصبح إلى ٢ الليل</b></div>
+      <div><span>الجمعة</span><b>١ الظهر إلى ٢ الليل</b></div>
+    </div>
+  </div>
+  <div class="addr">
+    <b>موقعنا</b>
+    <p>أبها، حي المنسك، شارع رويفع بن ثابت</p>
+    <a class="btn dark" id="mapBtn" target="_blank" rel="noopener">افتح في الخرائط</a>
+    <a class="btn dark" href="https://www.instagram.com/zaweya.sa/" target="_blank" rel="noopener" style="margin-top:8px">انستقرام <span dir="ltr">@zaweya.sa</span></a>
+  </div>
+</div></section>
+
+<footer><span class="ruqaa">زويّة</span>نموذج مقترح من مقعد · ليس الموقع الرسمي · © ٢٠٢٦ م. سهام القحطاني</footer>
+
+<script>
+/* ===== بيانات زويّة (من حسابهم في انستقرام) ===== */
+const CATER_WA = "966553422887";   // رقم طلبات الضيافة المنشور
+const MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("زوية كوفي أبها المنسك");
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const $ = id => document.getElementById(id);
+
+// [الاسم، السعرات، السعر]
+const MENU = [
+  { t:"الفطور", items:[["حلومي بيستو",460,22],["تونا شيباتا",540,24],["عصير برتقال",90,11],["شاي",2,5]] },
+  { t:"مشروبات ساخنة", items:[["اسبريسو",3,14],["اسبريسو فاخر",3,18],["أمريكانو",3,12],["كورتادو",25,14],["فلات وايت",30,15],["كابتشينو",35,17],["لاتيه",35,17],["سبانش لاتيه",280,22]] },
+  { t:"مشروبات باردة", items:[["ألفريدو",2,14],["آيس لاتيه",35,17],["آيس سبانش لاتيه",280,20],["آيس ماتشا",280,20],["آيس تي",140,14],["آيس كركديه",140,18]] },
+  { t:"مشروبات مقطّرة", items:[["V60",2,18],["Ice V60",2,19],["V60 فاخر",2,25],["Ice V60 فاخر",2,26],["قهوة اليوم حار",2,12],["قهوة اليوم بارد",2,12]] },
+  { t:"الحلويات", items:[["شوكليت كيك",550,26],["تشيز بيكان",323,27],["كولد ليرس",570,25],["كيكة زويّة",550,27]] },
+];
+const PACKS = [[60,700],[120,1100],[180,1400],[1000,10000]];
+
+$("menuBook").innerHTML = MENU.map(p => `<div class="page"><h3>${p.t}</h3>${p.items.map(([n,c,pr]) =>
+  `<div class="row"><span>${n}</span><small>${AR(c)} سعرة</small><b>${AR(pr)} ريال</b></div>`).join("")}</div>`).join("");
+
+/* ===== الضيافة ===== */
+let pack = 0;
+function drawPacks() {
+  $("packs").innerHTML = PACKS.map(([cups, price], i) =>
+    `<button type="button" class="pack" data-i="${i}" aria-pressed="${pack === i}"><b>${AR(cups)}</b><span>كوب${cups === 1000 ? "، للاحتفالات والمؤتمرات" : ""}</span><em>${AR(price.toLocaleString("en"))} ريال</em></button>`).join("");
+}
+$("packs").onclick = e => { const b = e.target.closest(".pack"); if (b) { pack = Number(b.dataset.i); drawPacks(); } };
+drawPacks();
+// أقرب تاريخ مسموح: بكرة
+const tmr = new Date(Date.now() + 864e5); $("fDate").min = tmr.toISOString().slice(0, 10);
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const name = $("fName").value.trim(), date = $("fDate").value;
+  const phone = $("fPhone").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
+  if (!date) return $("fErr").textContent = "اختر تاريخ المناسبة";
+  if (name.length < 2) return $("fErr").textContent = "اكتب اسمك";
+  if (!/^05\d{8}$/.test(phone)) return $("fErr").textContent = "اكتب رقم الجوال بهالشكل: 05XXXXXXXX";
+  $("fErr").textContent = "";
+  const [cups, price] = PACKS[pack];
+  const d = new Date(date + "T12:00:00").toLocaleDateString("ar-SA-u-ca-gregory-nu-arab", { weekday:"long", day:"numeric", month:"long" });
+  const note = $("fNote").value.trim().slice(0, 300);
+  const msg = `السلام عليكم، طلب ضيافة من صفحة زويّة ☕\n\nالباقة: ${AR(cups)} كوب (${AR(price.toLocaleString("en"))} ريال)\nالتاريخ: ${d}\nالمناسبة: ${$("fType").value}\nالاسم: ${name}\nالجوال: ${phone}` + (note ? `\nملاحظات: ${note}` : "");
+  $("bubble").textContent = msg;
+  $("waBtn").href = `https://wa.me/${CATER_WA}?text=${encodeURIComponent(msg)}`;
+  $("form").hidden = true; $("preview").hidden = false;
+  $("preview").scrollIntoView({ behavior:"smooth", block:"center" });
+};
+$("editBtn").onclick = () => { $("preview").hidden = true; $("form").hidden = false; };
+
+/* ===== مفتوح الآن؟ بتوقيت الرياض ===== */
+function updateStatus() {
+  const n = new Date(), utc = n.getTime() + n.getTimezoneOffset() * 60000, r = new Date(utc + 3 * 3600000);
+  const h = r.getHours() + r.getMinutes() / 60, day = r.getDay();   // ٥ = الجمعة
+  // يقفل ٢ الليل: الساعات من ٠ إلى ٢ تتبع اليوم اللي قبله
+  const open = h < 2 ? true : day === 5 ? h >= 13 : h >= 7;
+  $("status").classList.toggle("closed", !open);
+  $("statusText").textContent = open ? "مفتوح الآن · يقفل ٢ الليل" : (day === 5 ? "مغلق الآن · يفتح ١ الظهر" : "مغلق الآن · يفتح ٧ الصبح");
+}
+updateStatus(); setInterval(updateStatus, 60000);
+$("mapBtn").href = MAP_URL;
+</script>
+</body>
+</html>
